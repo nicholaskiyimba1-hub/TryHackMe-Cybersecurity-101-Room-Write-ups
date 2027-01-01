@@ -14,20 +14,7 @@ Wireshark is an open-source, cross-platform network packet analyzer that can cap
 
 By completing this room, I learned how to:
 
-- Navigate the Wireshark interface.
-- Open and inspect packet capture files.
-- Understand the different packet-analysis panes.
-- Perform basic packet dissection.
-- Relate packet information to OSI layers.
-- Navigate to specific packets.
-- Search packet contents.
-- Mark and comment on packets.
-- Extract transferred files from packet captures.
-- Use Wireshark Expert Information.
-- Apply basic display filters.
-- Follow network streams.
-- Inspect HTTP requests and responses.
-- Extract useful information from network traffic.
+Navigate the Wireshark interface.; Open and inspect packet capture files.; Understand the different packet-analysis panes.; Perform basic packet dissection.; Relate packet information to OSI layers.; Navigate to specific packets.; Search packet contents.; Mark and comment on packets.; Extract transferred files from packet captures.; Use Wireshark Expert Information.; Apply basic display filters.; Follow network streams.; Inspect HTTP requests and responses.; Extract useful information from network traffic.
 
 ---
 
@@ -37,13 +24,11 @@ When Wireshark is opened, several important sections are available.
 
 ### Main Components
 
-| Component | Purpose |
-|---|---|
-| Toolbar | Provides menus and shortcuts for capturing, filtering, sorting and processing traffic. |
-| Display Filter Bar | Used to create and apply display filters. |
-| Recent Files | Shows recently opened capture files. |
-| Capture Interfaces | Shows available network interfaces for live packet capture. |
-| Status Bar | Displays information such as packet counts and capture status. |
+**Component:** Toolbar; **Purpose:** Provides menus and shortcuts for capturing, filtering, sorting and processing traffic..
+**Component:** Display Filter Bar; **Purpose:** Used to create and apply display filters..
+**Component:** Recent Files; **Purpose:** Shows recently opened capture files..
+**Component:** Capture Interfaces; **Purpose:** Shows available network interfaces for live packet capture..
+**Component:** Status Bar; **Purpose:** Displays information such as packet counts and capture status..
 
 ### Packet Analysis Panes
 
@@ -67,8 +52,7 @@ Displays the raw packet data in hexadecimal and ASCII representation.
 
 The room provided two capture files:
 
-- `http1.pcapng`
-- `Exercise.pcapng`
+`http1.pcapng`; `Exercise.pcapng`.
 
 `http1.pcapng` was used to reproduce the examples and screenshots shown in the room.
 
@@ -86,12 +70,7 @@ Wireshark provides information about the capture file through:
 
 This allows an analyst to inspect information such as:
 
-- Capture file comments
-- Number of packets
-- Capture time
-- Capture interfaces
-- File information
-- File hashes
+Capture file comments; Number of packets; Capture time; Capture interfaces; File information; File hashes.
 
 The SHA256 hash can be useful for identifying a capture file and verifying that the file being analyzed is the expected file.
 
@@ -161,11 +140,7 @@ Contains application-layer information such as HTTP headers and application data
 
 For packet 38, I investigated:
 
-- The markup language used under HTTP.
-- The packet arrival date.
-- The IP TTL value.
-- The TCP payload size.
-- The HTTP E-Tag value.
+The markup language used under HTTP.; The packet arrival date.; The IP TTL value.; The TCP payload size.; The HTTP E-Tag value.
 
 The important lesson was learning to locate information according to the protocol layer where it belongs.
 
@@ -211,10 +186,7 @@ Wireshark can also search inside packet data.
 
 The **Edit → Find Packet** functionality supports different search types, including:
 
-- Display filter
-- Hex
-- String
-- Regular expression
+Display filter; Hex; String; Regular expression.
 
 The search can also be performed against different packet panes.
 
@@ -238,10 +210,7 @@ Comments can be attached to individual packets.
 
 This allows analysts to document:
 
-- Suspicious packets
-- Important events
-- Findings
-- Notes for future investigation
+Suspicious packets; Important events; Findings; Notes for future investigation.
 
 Unlike temporary packet marking, packet comments can remain stored in the capture file.
 
@@ -299,12 +268,10 @@ Wireshark has an **Expert Information** feature that identifies potentially inte
 
 It categorizes information according to severity.
 
-| Severity | Meaning |
-|---|---|
-| Chat | Normal protocol workflow information |
-| Note | Notable events |
-| Warn | Potential problems or unusual conditions |
-| Error | More serious protocol problems |
+**Severity:** Chat; **Meaning:** Normal protocol workflow information.
+**Severity:** Note; **Meaning:** Notable events.
+**Severity:** Warn; **Meaning:** Potential problems or unusual conditions.
+**Severity:** Error; **Meaning:** More serious protocol problems.
 
 Expert Information is useful for quickly identifying areas that may require investigation.
 
@@ -596,8 +563,7 @@ The server's HTTP response contained information about artists.
 
 I analyzed the reconstructed response to determine:
 
-- The total number of artists.
-- The name of the second artist.
+The total number of artists.; The name of the second artist.
 
 This was an important demonstration of why stream reconstruction is useful: the information of interest was easier to understand at the application level than by inspecting individual packets.
 
