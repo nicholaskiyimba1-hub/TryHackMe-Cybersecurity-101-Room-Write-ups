@@ -5,14 +5,17 @@
 This room covers several common approaches used to secure network
 communications:
 
-1.  **TLS** --- secures application protocols such as HTTP, SMTP, POP3,
+**TLS** --- secures application protocols such as HTTP, SMTP, POP3.
+
     and IMAP.
-2.  **SSH** --- provides secure remote access and can also be used for
+**SSH** --- provides secure remote access and can also be used for.
+
     secure file transfer and tunnelling.
-3.  **SFTP and FTPS** --- secure alternatives for transferring files.
-4.  **VPNs** --- create encrypted tunnels for connecting users, devices,
+**SFTP and FTPS** --- secure alternatives for transferring files.; **VPNs** --- create encrypted tunnels for connecting users, devices.
+
     or networks over the Internet.
-5.  **Wireshark** --- used to inspect and analyze captured network
+**Wireshark** --- used to inspect and analyze captured network.
+
     traffic.
 
 The main lesson is that different security mechanisms operate at
@@ -29,10 +32,11 @@ protect network communications.
 
 It provides three important security properties:
 
--   **Confidentiality** --- prevents unauthorized parties from reading
+**Confidentiality** --- prevents unauthorized parties from reading.
+
     the traffic.
--   **Integrity** --- helps detect whether traffic has been modified.
--   **Authentication** --- certificates can be used to verify the
+**Integrity** --- helps detect whether traffic has been modified.; **Authentication** --- certificates can be used to verify the.
+
     identity of a server.
 
 TLS is commonly used to secure existing application protocols.
@@ -71,10 +75,7 @@ the communication between the client and server.
 
 SSH can also provide:
 
--   Secure remote administration
--   Secure file transfer
--   Port forwarding
--   Tunnelling
+Secure remote administration; Secure file transfer; Port forwarding; Tunnelling.
 
 Example:
 
@@ -209,9 +210,11 @@ though they were connected through a private network.
 
 The two important concepts are:
 
--   **Virtual** --- the connection is created using existing network
+**Virtual** --- the connection is created using existing network.
+
     infrastructure rather than a dedicated physical link.
--   **Private** --- traffic is protected through encryption and
+**Private** --- traffic is protected through encryption and.
+
     authentication mechanisms provided by the VPN technology.
 
 ------------------------------------------------------------------------
@@ -303,11 +306,7 @@ A VPN should not automatically be assumed to provide complete privacy.
 
 Depending on its configuration, you may need to test for:
 
--   IP address leaks
--   DNS leaks
--   IPv6 leaks
--   Split-tunnelling behavior
--   Incorrect routing
+IP address leaks; DNS leaks; IPv6 leaks; Split-tunnelling behavior; Incorrect routing.
 
 The important lesson is:
 
@@ -413,11 +412,7 @@ at packet numbers.
 
 The analyst needs to:
 
-1.  Identify the protocol.
-2.  Filter the traffic.
-3.  Locate interesting requests.
-4.  Inspect the packet contents.
-5.  Extract the relevant information.
+Identify the protocol.; Filter the traffic.; Locate interesting requests.; Inspect the packet contents.; Extract the relevant information.
 
 ------------------------------------------------------------------------
 
@@ -544,27 +539,11 @@ Most importantly:
 
 ## Skills Practiced
 
--   TLS concepts
--   Secure network protocols
--   SSH
--   SFTP
--   FTPS
--   VPN fundamentals
--   TCP/UDP port identification
--   Wireshark packet analysis
--   TLS traffic decryption
--   HTTP/2 analysis
--   HTTP POST request inspection
--   URL encoding/decoding
--   Credential identification in a controlled lab environment
+TLS concepts; Secure network protocols; SSH; SFTP; FTPS; VPN fundamentals; TCP/UDP port identification; Wireshark packet analysis; TLS traffic decryption; HTTP/2 analysis; HTTP POST request inspection; URL encoding/decoding; Credential identification in a controlled lab environment.
 
 ------------------------------------------------------------------------
 
 ## Tools Used
 
--   TryHackMe
--   Wireshark
--   Chromium
--   Linux
--   Packet Capture (`.pcapng`)
--   TLS key-log file (`ssl-key.log`)
+TryHackMe; Wireshark; Chromium; Linux; Packet Capture (`.pcapng`); TLS key-log file (`ssl-key.log`).
+
