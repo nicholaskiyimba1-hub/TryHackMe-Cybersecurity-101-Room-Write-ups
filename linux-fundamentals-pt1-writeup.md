@@ -18,8 +18,7 @@ This task introduced me to the terminal itself, which is the main way I will be 
 
 The two commands I practiced here were:
 
-- `whoami` – tells me who I am logged in as on the system
-- `echo` – prints out text that I give it, for example `echo "hello world"`
+`whoami` – tells me who I am logged in as on the system; `echo` – prints out text that I give it, for example `echo "hello world"`.
 
 Knowing who I am on a system is important in cyber security because my username determines what I am allowed to do. I will often need to switch between different users, so checking my identity with `whoami` is something I will use constantly.
 
@@ -27,10 +26,7 @@ Knowing who I am on a system is important in cyber security because my username 
 
 This task covered the four commands I will use for basic navigation:
 
-- `ls` – lists what is inside the current folder
-- `cd` – changes to a different folder
-- `cat` – shows the contents of a file
-- `pwd` – prints my current location in the system
+`ls` – lists what is inside the current folder; `cd` – changes to a different folder; `cat` – shows the contents of a file; `pwd` – prints my current location in the system.
 
 I used `ls` to see what was in my home folder, then used `cd` to move into a folder and `ls` again to see what was inside it. I used `cat` to read the contents of a file I found, and used `pwd` whenever I needed to confirm exactly where I was in the file system.
 
@@ -40,8 +36,7 @@ Folders and files on this machine are shown in different colours, which makes th
 
 Rather than reading through a file line by line, Linux gives us tools to search automatically:
 
-- `find` – searches for files by their name, for example `find -name passwords.txt`
-- `grep` – searches inside a file for specific text, for example `grep "password123" passwords.txt`
+`find` – searches for files by their name, for example `find -name passwords.txt`; `grep` – searches inside a file for specific text, for example `grep "password123" passwords.txt`.
 
 For this task, there was a web server log file called `access.log` in my home folder that was hundreds of lines long. I navigated back to my home folder and used `grep` to search the log for a specific keyword, which located the flag hidden inside the file without me having to scroll through it manually.
 
@@ -51,10 +46,7 @@ This showed me how useful `grep` and `find` are. Real systems can have huge log 
 
 The last task covered special characters that let me combine commands or control where their output goes:
 
-- `&` – runs a command in the background without waiting for it to finish
-- `&&` – runs a second command only after the first one finishes successfully
-- `>` – sends a command's output into a file, overwriting whatever was already there
-- `>>` – sends a command's output into a file, but adds it to the end instead of overwriting
+`&` – runs a command in the background without waiting for it to finish; `&&` – runs a second command only after the first one finishes successfully; `>` – sends a command's output into a file, overwriting whatever was already there; `>>` – sends a command's output into a file, but adds it to the end instead of overwriting.
 
 I practiced this by using `echo` together with `>` to create a file containing some text, then using `>>` to add more text to that same file without deleting what was already there. I confirmed the results each time with `cat`.
 
@@ -64,10 +56,7 @@ This task tied everything together for me. Being able to combine commands and co
 
 By the end of this room, I was comfortable with:
 
-- Checking my identity on a Linux system
-- Navigating folders and reading files from the terminal
-- Searching for files and searching inside files
-- Combining commands and redirecting their output
+Checking my identity on a Linux system; Navigating folders and reading files from the terminal; Searching for files and searching inside files; Combining commands and redirecting their output.
 
 This is a solid foundation for the more advanced Linux rooms ahead. I completed this room myself as part of my personal TryHackMe learning path.
 
