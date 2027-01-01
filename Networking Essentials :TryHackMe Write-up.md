@@ -90,9 +90,7 @@ Suppose a device wants to communicate with:
 
 192.168.66.1
 
-The sender knows the IP address but not the MAC address.
-
-ARP solves this problem.
+The sender knows the destination IP address but not the destination MAC address on the local link. If the destination is on the same subnet, the sender uses ARP to resolve that destination's IPv4 address to a MAC address. If the destination is on another network, the sender resolves the MAC address of its default gateway instead, because the frame is delivered to the next hop rather than directly to the remote host.
 
 ---
 
@@ -164,11 +162,7 @@ It relies on the IP header field:
 
 **Time To Live (TTL)**
 
-Each router decreases TTL by one.
-
-When TTL reaches zero:
-
-The router discards the packet.; It sends back an ICMP Time Exceeded (Type 11) message.
+Each router decreases the IPv4 TTL by at least one as it forwards the packet. If the TTL expires, the router discards the packet and will normally send an ICMP Time Exceeded (Type 11) message to the sender, provided the message is not suppressed or filtered.
 
 By gradually increasing TTL values, traceroute discovers every router along the path.
 
@@ -202,7 +196,7 @@ Open standard; Shares network topology; Calculates the shortest path.
 
 ### EIGRP
 
-Cisco proprietary protocol; Uses bandwidth and delay metrics; Fast convergence.
+Cisco-developed routing protocol, later documented in an Informational RFC; Uses a composite metric that by default considers bandwidth and delay; Supports fast convergence.
 
 ---
 
@@ -235,7 +229,7 @@ IPv4 provides approximately 4.3 billion addresses.
 
 Due to the rapid growth of Internet-connected devices, public IPv4 addresses became scarce.
 
-NAT allows multiple private devices to share one public IP address.
+Network Address Translation (NAT) changes address information as packets pass through a router or gateway. A common form, Port Address Translation (PAT), allows multiple private devices to share one public IPv4 address by tracking transport-layer port mappings.
 
 ---
 
@@ -263,7 +257,7 @@ Router performs NAT
 
 Public IP
 
-The Internet only sees the router's public address.
+With PAT, external destinations normally see the translated public address and translated source port. The translation device keeps state so returning traffic can be mapped back to the correct internal device.
 
 ---
 
@@ -283,7 +277,7 @@ This allows thousands of simultaneous connections while using a single public IP
 
 ## Benefits
 
-Conserves public IPv4 addresses.; Allows many devices to share one Internet connection.; Hides internal network addressing from external networks.
+Conserves public IPv4 addresses.; Allows many devices to share one Internet connection.; Allows private addressing to be used internally while translating traffic at a network boundary. NAT is not, by itself, a complete security control or a replacement for a firewall.
 
 ---
 
@@ -351,9 +345,9 @@ These technologies work together whenever a device connects to a network and acc
 
 ---
 
-# Skills Gained
+# Concepts Covered
 
-Networking Fundamentals; DHCP Configuration Process; ARP Resolution; ICMP Diagnostics; Ping and Traceroute; Routing Concepts; Routing Protocol Basics; NAT Fundamentals; Packet Flow Analysis; Linux Networking Concepts.
+This room covered networking fundamentals, the DHCP configuration process, ARP resolution, ICMP diagnostics, ping and traceroute, routing concepts, routing protocol basics, NAT and PAT fundamentals, packet flow, and Linux networking concepts.
 
 ---
 
