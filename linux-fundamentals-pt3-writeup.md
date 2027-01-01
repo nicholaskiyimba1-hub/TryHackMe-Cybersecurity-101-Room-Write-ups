@@ -72,15 +72,11 @@ This task covered what processes are and how Linux manages them. Every running p
 
 To view processes, I used:
 
-- `ps` – shows the processes running in my current session
-- `ps aux` – shows all processes on the system, including ones run by other users and system processes that aren't tied to a session
-- `top` – shows real-time, constantly refreshing statistics about running processes and system resource usage
+`ps` – shows the processes running in my current session; `ps aux` – shows all processes on the system, including ones run by other users and system processes that aren't tied to a session; `top` – shows real-time, constantly refreshing statistics about running processes and system resource usage.
 
 To manage processes, I can send them signals using the `kill` command along with a PID, for example `kill 1337`. Some important signals are:
 
-- **SIGTERM** – asks the process to end cleanly, giving it a chance to do cleanup first
-- **SIGKILL** – forces the process to end immediately with no cleanup
-- **SIGSTOP** – pauses/suspends a process
+**SIGTERM** – asks the process to end cleanly, giving it a chance to do cleanup first; **SIGKILL** – forces the process to end immediately with no cleanup; **SIGSTOP** – pauses/suspends a process.
 
 I also learned about namespaces, which is how the operating system divides up resources like CPU and RAM between processes, and helps keep processes isolated from each other for security. The very first process on boot has PID 0 and is the system's init process (systemd on Ubuntu). Every other process starts as a child of systemd.
 
@@ -126,9 +122,7 @@ This task expanded on the log files briefly mentioned back in Part 1. Logs are s
 
 I looked at logs from a few different services as examples:
 
-- **Apache2** – a web server, which logs every request it receives
-- **fail2ban** – a service that monitors and blocks repeated failed login attempts, such as brute-force attacks
-- **UFW** – the Uncomplicated Firewall, which logs allowed and blocked connections
+**Apache2** – a web server, which logs every request it receives; **fail2ban** – a service that monitors and blocks repeated failed login attempts, such as brute-force attacks; **UFW** – the Uncomplicated Firewall, which logs allowed and blocked connections.
 
 For a web server specifically, the two log files worth knowing are the access log (records every request made to the site) and the error log (records problems the server encountered). I examined the Apache2 access log on the deployed machine to identify the IP address of a visitor and which file they had accessed, which is exactly the kind of information that would help in diagnosing an issue or investigating suspicious activity on a real system.
 
@@ -136,12 +130,7 @@ For a web server specifically, the two log files worth knowing are the access lo
 
 By the end of this room, and the Linux Fundamentals series as a whole, I was comfortable with:
 
-- Writing and editing files properly using Nano, and knowing VIM exists as a more advanced option
-- Downloading and transferring files using `wget` and `scp`, and serving files with Python's built-in web server
-- Viewing and managing running processes, including backgrounding, foregrounding, and killing processes cleanly
-- Scheduling automated tasks using cron and crontabs
-- Understanding how software packages and repositories work on Ubuntu
-- Knowing where to find and how to read system and application logs
+Writing and editing files properly using Nano, and knowing VIM exists as a more advanced option; Downloading and transferring files using `wget` and `scp`, and serving files with Python's built-in web server; Viewing and managing running processes, including backgrounding, foregrounding, and killing processes cleanly; Scheduling automated tasks using cron and crontabs; Understanding how software packages and repositories work on Ubuntu; Knowing where to find and how to read system and application logs.
 
 This wraps up the Linux Fundamentals series for me. I now have a solid working knowledge of the Linux terminal, from basic navigation all the way through to automation and system maintenance, which I'll build on in more specialized rooms going forward. I completed this room myself as part of my personal TryHackMe learning path.
 
