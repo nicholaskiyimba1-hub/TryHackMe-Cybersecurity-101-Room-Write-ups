@@ -236,13 +236,7 @@ HTTP normally uses:
 TCP port 80
 ```
 
-HTTPS normally uses:
-
-```text
-TCP port 443
-```
-
-HTTPS is HTTP protected using encryption mechanisms such as TLS.
+HTTPS commonly uses TCP port 443 when deployed with HTTP/1.1 or HTTP/2. HTTP/3 uses QUIC over UDP, commonly on port 443. HTTPS is HTTP protected using TLS. The port number alone does not establish which HTTP version or application protocol is in use.
 
 ---
 
@@ -344,13 +338,7 @@ This is one of the most important concepts I learned from this room.
 
 Unlike HTTP, which is primarily designed for web communication, FTP is specifically designed for transferring files.
 
-FTP normally uses:
-
-```text
-TCP port 21
-```
-
-FTP uses a control connection and separate data connections for transferring information.
+FTP normally uses TCP port 21 for its control connection and separate data connections for transferring information. The data connection behaviour depends on whether active or passive FTP is used. Traditional FTP does not encrypt its credentials or data, so secure alternatives or FTP protected with TLS are needed when confidentiality is required.
 
 ---
 
@@ -407,11 +395,7 @@ The protocol commands are also visible when examining the traffic with tools suc
 
 SMTP is responsible for **sending email**.
 
-SMTP normally uses:
-
-```text
-TCP port 25
-```
+SMTP commonly uses TCP port 25 for mail transfer between mail servers. Mail submission by clients commonly uses port 587 with STARTTLS where configured, while port 465 is used for SMTP submission with implicit TLS.
 
 A simplified email flow is:
 
@@ -509,11 +493,7 @@ QUIT
 
 POP3 is designed for retrieving email messages from a mail server.
 
-POP3 normally uses:
-
-```text
-TCP port 110
-```
+POP3 normally uses TCP port 110 without implicit TLS. POP3 over implicit TLS commonly uses TCP port 995. STARTTLS can also be used on port 110 when supported and configured.
 
 The important distinction is:
 
@@ -583,11 +563,7 @@ Mail server
 
 IMAP allows email clients to access and **synchronize** messages stored on a mail server.
 
-IMAP normally uses:
-
-```text
-TCP port 143
-```
+IMAP normally uses TCP port 143 without implicit TLS. IMAP over implicit TLS commonly uses TCP port 993. STARTTLS can also be used on port 143 when supported and configured.
 
 ---
 
@@ -742,11 +718,11 @@ Modern email services may use additional security mechanisms such as TLS and mod
 
 **Protocol:** **DNS**; **Full Name:** Domain Name System; **Purpose:** Domain → IP resolution; **Default Port:** **53**.
 **Protocol:** **HTTP**; **Full Name:** Hypertext Transfer Protocol; **Purpose:** Web communication; **Default Port:** **80**.
-**Protocol:** **HTTPS**; **Full Name:** Hypertext Transfer Protocol Secure; **Purpose:** Secure web communication; **Default Port:** **443**.
+**Protocol:** **HTTPS**; **Full Name:** Hypertext Transfer Protocol Secure; **Purpose:** Secure web communication; **Common Port:** **443** over TCP for HTTP/1.1 and HTTP/2, and UDP for HTTP/3 over QUIC.
 **Protocol:** **FTP**; **Full Name:** File Transfer Protocol; **Purpose:** File transfer; **Default Port:** **21**.
-**Protocol:** **SMTP**; **Full Name:** Simple Mail Transfer Protocol; **Purpose:** Sending email; **Default Port:** **25**.
-**Protocol:** **POP3**; **Full Name:** Post Office Protocol version 3; **Purpose:** Retrieving email; **Default Port:** **110**.
-**Protocol:** **IMAP**; **Full Name:** Internet Message Access Protocol; **Purpose:** Email synchronization; **Default Port:** **143**.
+**Protocol:** **SMTP**; **Full Name:** Simple Mail Transfer Protocol; **Purpose:** Mail transfer; **Common Port:** **25** for server-to-server transfer, with **587** commonly used for message submission.
+**Protocol:** **POP3**; **Full Name:** Post Office Protocol version 3; **Purpose:** Retrieving email; **Common Ports:** **110** without implicit TLS and **995** with implicit TLS.
+**Protocol:** **IMAP**; **Full Name:** Internet Message Access Protocol; **Purpose:** Email synchronization; **Common Ports:** **143** without implicit TLS and **993** with implicit TLS.
 **Protocol:** **TELNET**; **Full Name:** Telecommunication Network; **Purpose:** Remote terminal access; **Default Port:** **23**.
 
 ---
