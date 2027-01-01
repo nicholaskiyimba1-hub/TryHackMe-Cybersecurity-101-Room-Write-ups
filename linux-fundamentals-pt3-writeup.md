@@ -68,7 +68,7 @@ For this task, I started the Python web server in the tryhackme user's home dire
 
 ## Task 5: Processes 101
 
-This task covered what processes are and how Linux manages them. Every running program is a process, and each one is given a Process ID (PID) in the order it started, so a process starting after PID 300 would be assigned PID 301.
+This task covered what processes are and how Linux manages them. A running program is represented by one or more processes, and each process is assigned a Process ID (PID). PIDs are allocated from the available PID range and can be reused after processes exit, so they do not necessarily increase by exactly one for each newly started process.
 
 To view processes, I used:
 
@@ -78,7 +78,7 @@ To manage processes, I can send them signals using the `kill` command along with
 
 **SIGTERM** – asks the process to end cleanly, giving it a chance to do cleanup first; **SIGKILL** – forces the process to end immediately with no cleanup; **SIGSTOP** – pauses/suspends a process.
 
-I also learned about namespaces, which is how the operating system divides up resources like CPU and RAM between processes, and helps keep processes isolated from each other for security. The very first process on boot has PID 0 and is the system's init process (systemd on Ubuntu). Every other process starts as a child of systemd.
+I also learned about namespaces, which isolate views of system resources such as process IDs, mount points, network interfaces, hostnames, IPC objects, and user IDs. Namespaces are commonly used with control groups (cgroups), which manage and limit resource usage such as CPU and memory. On a typical Ubuntu system using systemd, the init process has PID 1. PID 0 is a special kernel task, not systemd. Many user-space processes are descendants of PID 1, but not every kernel thread or process must be a direct child of systemd.
 
 For managing services that need to run automatically, `systemctl` is used to interact with systemd. It supports five main actions: start, stop, enable, disable, and status. For example, to stop a service called "myservice":
 
@@ -112,7 +112,7 @@ This task explained how software gets onto a Linux system through package reposi
 
 Software is normally managed using the `apt` command, which is part of a larger suite of tools for managing packages and their sources. Adding a new repository involves trusting a GPG key from the developer first, which acts as a safety check to confirm that the software genuinely comes from them and has not been tampered with. Once trusted, the repository is added as a file under `/etc/apt/sources.list.d/`, followed by running `apt update` to refresh the package lists, and then `apt install package-name` to install the software.
 
-Removing a repository and its software works the same way in reverse, using `add-apt-repository --remove` or manually deleting the repository file, followed by `apt remove package-name`.
+Removing a repository can be done with `add-apt-repository --remove` or by removing its source configuration file, followed by `apt update` to refresh package metadata. Removing an installed package is a separate action performed with `apt remove package-name`; this normally leaves package configuration files behind, while `apt purge package-name` also removes package-managed configuration files.
 
 Since the TryHackMe lab machines don't have internet access, this task was reading-only rather than hands-on, but I now understand the overall process of safely adding and removing software sources on Ubuntu.
 
@@ -122,7 +122,7 @@ This task expanded on the log files briefly mentioned back in Part 1. Logs are s
 
 I looked at logs from a few different services as examples:
 
-**Apache2** – a web server, which logs every request it receives; **fail2ban** – a service that monitors and blocks repeated failed login attempts, such as brute-force attacks; **UFW** – the Uncomplicated Firewall, which logs allowed and blocked connections.
+**Apache2** – a web server, which logs every request it receives; **fail2ban** – a service that monitors and blocks repeated failed login attempts, such as brute-force attacks; **UFW** – the Uncomplicated Firewall, which can log selected firewall events when logging is enabled and configured. It should not be assumed to record every allowed and blocked connection by default.
 
 For a web server specifically, the two log files worth knowing are the access log (records every request made to the site) and the error log (records problems the server encountered). I examined the Apache2 access log on the deployed machine to identify the IP address of a visitor and which file they had accessed, which is exactly the kind of information that would help in diagnosing an issue or investigating suspicious activity on a real system.
 
