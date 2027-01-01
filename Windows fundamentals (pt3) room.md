@@ -20,7 +20,7 @@ I started the lab machine and connected to it via Remote Desktop using the admin
 
 Windows Update is Microsoft's service for delivering security patches, feature updates, and fixes for Windows and other Microsoft products like Defender. Updates are typically released on **Patch Tuesday**, the second Tuesday of each month, but Microsoft can push urgent/critical patches outside that schedule if needed.
 
-Since Windows 10, updates can be postponed but not indefinitely ignored, the system will eventually reboot and apply them, which was a deliberate change by Microsoft to keep devices patched, since many users historically delayed updates to avoid a reboot.
+Windows provides options to pause or defer some updates, but the available controls depend on the Windows edition, update type, and management policies. On unmanaged devices, updates may eventually be installed according to the configured update settings. Organisations can also manage update timing through policy and servicing tools.
 
 On the attached lab machine, the Windows Update settings were shown as "managed" (usually only seen in managed/corporate environments, not on typical home devices), and no updates were available since the VM has no internet access to reach Microsoft's servers.
 
@@ -134,7 +134,7 @@ This section covers hardware-based security features:
 
 **Question:** What is the TPM?
 
-**Answer:** The Trusted Platform Module is a dedicated hardware chip designed to perform cryptographic operations and provide hardware-based security functions. It has physical tamper-resistant mechanisms built in, meaning malicious software cannot interfere with its security functions.
+**Answer:** The Trusted Platform Module (TPM) is a hardware-based security component that can generate, store, and use cryptographic keys and provide platform measurements. It is designed to protect key material and support security functions such as BitLocker. A TPM is not a guarantee that malware cannot interact with the system or request cryptographic operations, and it should not be described as completely tamper-proof.
 
 ## Task 8, BitLocker
 
