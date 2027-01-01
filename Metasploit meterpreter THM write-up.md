@@ -8,7 +8,7 @@ A normal command shell mainly gives me access to commands provided by the operat
 
 Meterpreter is delivered as a payload. The general idea is that an exploit or another delivery method gives me code execution on the target, and the payload establishes the Meterpreter session.
 
-One important characteristic of Meterpreter is that it is designed to operate primarily from memory rather than being installed as a normal program on the target's disk. This can make some traditional file-based detection methods less effective. However, this does not mean Meterpreter is invisible or undetectable. Modern endpoint security products can detect Meterpreter through behavioral analysis, memory inspection, network monitoring, signatures, and other techniques.
+Meterpreter is commonly delivered and operated in memory, although its exact behaviour depends on the payload, delivery method, and target environment. Memory-based operation can make some traditional file-based detection methods less effective, but it does not make Meterpreter invisible or undetectable. Endpoint security products can identify suspicious behaviour through memory inspection, process and API monitoring, network telemetry, signatures, and other detection methods.
 
 Meterpreter can also operate within the context of another process. This is why understanding processes and process IDs becomes important when working with Meterpreter.
 
@@ -144,7 +144,7 @@ migrate 1276
 
 The PID must come from the process list returned by `ps`.
 
-Process migration can be useful for several reasons. It can change the security context or privileges available to the session, help maintain a more suitable process context, or support other post-exploitation techniques.
+Process migration can be useful when a different process context is required or when the current process is unstable. Migration does not automatically grant higher privileges. The privileges available to the session depend on the security token and permissions associated with the destination process, as well as the migration method and operating-system protections.
 
 I need to be careful when migrating because moving into an unsuitable process can cause problems or result in losing privileges. A process may also terminate, which can cause the Meterpreter session to disappear.
 
@@ -152,7 +152,7 @@ This is why I should inspect the process list before attempting migration rather
 
 ## Hashdump
 
-The `hashdump` command attempts to retrieve password hashes from the Windows Security Account Manager, commonly called the SAM database.
+The `hashdump` command attempts to retrieve local Windows account password hashes from the Security Account Manager (SAM) database. It generally requires sufficient privileges, commonly SYSTEM-level access, and access to the relevant registry data. It is not the same operation as extracting credentials from the LSASS process.
 
 ```text
 hashdump
@@ -321,7 +321,7 @@ Another approach is to use a Metasploit post-exploitation module designed to enu
 
 One of the challenge questions required the NTLM hash of the `J Chambers` user.
 
-Attempting to use `hashdump` immediately caused the session to fail in the room environment. The provided hint indicated that I first needed to migrate into the `lsass.exe` process.
+In my recorded lab attempt, running `hashdump` immediately caused the session to fail. The room hint led me to migrate the Meterpreter session into `lsass.exe` before trying again. This records the procedure that worked in that lab session, but it should not be treated as a general requirement for the `hashdump` command. `hashdump` and LSASS credential extraction are distinct techniques. LSASS is particularly relevant to live credential material and tools or extensions that interact with its process memory.
 
 I first listed the processes:
 
@@ -367,7 +367,7 @@ hashdump
 
 and retrieve the Windows password hash information.
 
-This demonstrated why understanding process migration is important. The ability to execute a command is not always enough. Some Meterpreter functionality depends on the process context in which the session is operating.
+This demonstrated why understanding process context is important. The procedure in this lab depended on the process migration step described by the room. However, I should distinguish this lab-specific sequence from the general requirements of `hashdump`, which are primarily related to privileges and access to the SAM and supporting registry data.
 
 ## Understanding the NTLM Hash Output
 
