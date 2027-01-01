@@ -6,22 +6,17 @@
 
 This section introduced me to public key cryptography and the areas it covers. From my understanding, public key cryptography helps provide:
 
-- Confidentiality
-- Integrity
-- Authenticity
-- Authentication
+Confidentiality; Integrity; Authenticity; Authentication.
 
 The section then introduced asymmetric encryption, RSA, Diffie-Hellman key exchange, Secure Shell (SSH), digital signatures and certificates, PGP/GPG, and some common cryptographic attacks and concepts.
 
 ---
 
-## Task 2 — Common Usage of Asymmetric Encryption
+## Task 2, Common Usage of Asymmetric Encryption
 
 One of the main things I learned was the common usage of asymmetric encryption.
 
-Asymmetric encryption is slower compared to symmetric encryption. Because of this, asymmetric cryptography can be used to securely exchange a key that will then be used with symmetric encryption.
-
-For example, if Person A wants to communicate with Person B, asymmetric cryptography can be used to securely establish or exchange a symmetric key. After that, symmetric encryption can be used for the actual communication because it is much faster and more efficient.
+Asymmetric cryptographic operations are generally more computationally expensive than symmetric encryption. In modern secure protocols, public-key techniques are commonly used to authenticate peers and establish or derive shared key material. A key-agreement protocol such as Diffie-Hellman does not directly encrypt and transmit the symmetric key; both parties independently derive matching shared secret material. A key-derivation function then produces symmetric session keys, which are used to protect the bulk of the communication efficiently.
 
 My understanding is therefore:
 
@@ -29,18 +24,13 @@ My understanding is therefore:
 
 ---
 
-## Task 3 — RSA
+## Task 3, RSA
 
 RSA is an encryption algorithm based on public and private keys.
 
 From the mathematics I learned, RSA involves values such as:
 
-- `p`
-- `q`
-- `n`
-- `e`
-- `d`
-- `m`
+`p`; `q`; `n`; `e`; `d`; `m`.
 
 `p` and `q` are prime numbers selected during RSA key generation.
 
@@ -112,13 +102,13 @@ e × d ≡ 1 (mod φ(n))
 
 This means that the product of `e` and `d` must leave a remainder of `1` when divided by `φ(n)`.
 
-My original attempt at choosing `e = 7` and `d = 13` was incorrect for the small example I was using. This was one of the calculations I needed to correct while reviewing my understanding.
+The values `p = 2` and `q = 3` make `n = 6` and `φ(n) = 2`, which is too small to choose a valid RSA public exponent satisfying the usual requirement `1 < e < φ(n)`. Therefore, this toy modulus cannot form a usable RSA example. It is better to use larger distinct primes even for a classroom calculation. For example, with `p = 3` and `q = 11`, `n = 33` and `φ(n) = 20`. Choosing `e = 3` gives `d = 7`, because `3 × 7 ≡ 1 (mod 20)`. These tiny values illustrate the arithmetic only and provide no security.
 
 The general idea I understood from RSA is that Person A can encrypt a message using the recipient's public key, and the recipient can use the corresponding private key to recover the plaintext.
 
 ---
 
-## Task 4 — Diffie-Hellman Key Exchange
+## Task 4, Diffie-Hellman Key Exchange
 
 Diffie-Hellman was one of the areas where I spent the most time trying to understand the mathematics.
 
@@ -128,12 +118,7 @@ I did not want to simply reproduce the example from TryHackMe, so I created my o
 
 Instead of using the exact letters from the example, I used my own notation:
 
-- `M` = the large prime number
-- `R` = the generator
-- `L` = Alice's private integer
-- `F` = Bob's private integer
-- `A` = Alice's public key
-- `B` = Bob's public key
+`M` = the large prime number; `R` = the generator; `L` = Alice's private integer; `F` = Bob's private integer; `A` = Alice's public key; `B` = Bob's public key.
 
 The public values are agreed upon by Alice and Bob.
 
@@ -147,6 +132,8 @@ For my example I used:
 M = 17
 R = 23
 ```
+
+The generator is reduced modulo the prime modulus, so `23 mod 17 = 6`. For a valid Diffie-Hellman group, the public generator and private exponents must be selected for the intended group. This small example is only for arithmetic practice and is not secure.
 
 Alice chose:
 
@@ -210,16 +197,16 @@ Therefore:
 B = 23^10 mod 17
 ```
 
-This calculation gives:
+Since `23 mod 17 = 6`, this is equivalent to `6^10 mod 17`, which gives:
 
 ```text
-B = 4
+B = 15
 ```
 
 Therefore Bob's public value is:
 
 ```text
-B = 4
+B = 15
 ```
 
 The public values can be exchanged publicly. An eavesdropper can see the public values, but the private integers remain secret.
@@ -243,21 +230,21 @@ K = A^F mod M
 Using the values above:
 
 ```text
-K = 4^2 mod 17
-K = 16
+K = 15^2 mod 17
+K = 4
 ```
 
 Bob calculates:
 
 ```text
 K = 2^10 mod 17
-K = 16
+K = 4
 ```
 
 Therefore both sides obtain:
 
 ```text
-K = 16
+K = 4
 ```
 
 This demonstrates the main idea I was trying to understand: Alice and Bob can arrive at the same shared secret without directly sending that secret across the network.
@@ -287,7 +274,7 @@ b = 17
 
 I approached the questions by reconstructing the complete Diffie-Hellman process instead of calculating each answer independently.
 
-### Phase 1 — Choose the public variables
+### Phase 1, Choose the public variables
 
 Alice and Bob agree on:
 
@@ -298,7 +285,7 @@ G = 5
 
 `P` is the prime modulus and `G` is the generator.
 
-### Phase 2 — Choose the private integers
+### Phase 2, Choose the private integers
 
 Alice chooses:
 
@@ -314,7 +301,7 @@ b = 17
 
 These private values are not shared.
 
-### Phase 3 — Calculate the public keys
+### Phase 3, Calculate the public keys
 
 Alice calculates her public key:
 
@@ -356,7 +343,7 @@ B = 9
 
 Alice and Bob can then exchange these public keys publicly.
 
-### Phase 4 — Calculate the shared key
+### Phase 4, Calculate the shared key
 
 Alice uses Bob's public key and her private value:
 
@@ -474,7 +461,7 @@ K = 24
 
 ---
 
-## Task 5 — Secure Shell (SSH)
+## Task 5, Secure Shell (SSH)
 
 Secure Shell, commonly known as SSH, is used to log into a remote machine over an encrypted connection.
 
@@ -506,8 +493,7 @@ This generates an RSA key pair.
 
 The generated key pair contains:
 
-- A public key
-- A private key
+A public key; A private key.
 
 The public key can be shared, while the private key must remain secret and protected on the machine that owns it.
 
@@ -519,11 +505,11 @@ During penetration-testing CTFs, private SSH keys can sometimes be found on comp
 
 This is a CTF/attack scenario and is not a recommendation to leave private keys behind on real systems.
 
-The task also involved locating an SSH private key file and inspecting its contents to identify the algorithm.
+The task involved locating an SSH private key file and identifying its key type. In practice, it is safer to use a tool such as `ssh-keygen -lf <keyfile>` to display key information and a fingerprint rather than printing the private-key contents to the terminal or exposing them in logs.
 
 ---
 
-## Task 6 — Digital Signatures and Certificates
+## Task 6, Digital Signatures and Certificates
 
 ### Digital signatures
 
@@ -531,15 +517,9 @@ A digital signature is used to provide authenticity and integrity for data.
 
 My initial understanding was that a hash of a document or message could be protected using the sender's private key, and that the receiver could use the sender's public key to verify the signature.
 
-The basic process I learned is:
+The basic process is that a digital-signature algorithm signs the message or a digest of it using the sender's private signing key. The message and signature are sent to the receiver. The receiver uses the corresponding public key and the signature-verification algorithm to verify that the signature matches the received message. The exact operation depends on the signature scheme; it is not simply generic encryption of a hash with the private key.
 
-1. A message or document is hashed.
-2. A digital signature is generated using the sender's private signing key.
-3. The message and signature are sent to the receiver.
-4. The receiver uses the sender's public key to verify the signature.
-5. The receiver can also hash the received data and use the verification process to confirm that the data corresponds to the signature.
-
-If verification succeeds, this provides evidence that the data came from the holder of the corresponding private signing key and that the signed data has not been modified.
+If verification succeeds using a trusted public key, it provides evidence that the signature was produced by the holder of the corresponding private signing key and that the signed data has not been modified. The signature alone does not establish the real-world identity of the signer; the public key must be reliably associated with that identity, for example through a trusted certificate or another verified key-distribution method.
 
 Digital signatures are therefore concerned with authenticity and integrity rather than confidentiality.
 
@@ -551,21 +531,19 @@ Certificates are issued through certificate authorities (CAs).
 
 I learned about a chain of trust involving:
 
-- Root certificate authorities
-- Certificate authorities/intermediate authorities
-- Website certificates
+Root certificate authorities; Certificate authorities/intermediate authorities; Website certificates.
 
-A web browser can use the certificate presented by a website and verify its chain against trusted certificate authorities.
+A web browser can validate a website certificate by checking its signature chain to a trusted root, the hostname, validity period, and relevant certificate constraints and revocation information where applicable. A valid certificate helps authenticate control of the hostname; it does not prove that the website's content or business is trustworthy.
 
 Certificates also have expiry dates, so they are not valid indefinitely.
 
 ---
 
-## Task 7 — PGP and GPG
+## Task 7, PGP and GPG
 
 PGP/GPG is used to encrypt and sign information or data. It can also be used to decrypt protected information.
 
-GPG is an open-source tool and supports a variety of Linux distributions.
+GnuPG (GPG) is an open-source implementation of the OpenPGP standard and is available on many operating systems, including common Linux distributions.
 
 I learned that it can be used for encryption, decryption, and key management.
 
@@ -575,11 +553,7 @@ One of the commands I learned is:
 gpg
 ```
 
-The `-e` option is used for encryption:
-
-```bash
-gpg -e
-```
+The `-e` option selects public-key encryption. It normally needs a recipient option such as `-r recipient` and an input file or data source. For example, `gpg -e -r recipient@example.com document.txt` encrypts the file for the recipient's public key, assuming that key is available and trusted as appropriate.
 
 The `-c` option is used for symmetric encryption:
 
@@ -611,10 +585,7 @@ The decryption failed because the required secret key was not available in the k
 
 The correct sequence was:
 
-1. List the contents of the Task-7 directory.
-2. Locate the required GPG private key.
-3. Import the private key into the GPG keyring.
-4. Decrypt the protected message.
+List the contents of the Task-7 directory.; Locate the required GPG private key.; Import the private key into the GPG keyring.; Decrypt the protected message.
 
 After importing the private key, I successfully decrypted the protected message and retrieved the secret word.
 
@@ -650,18 +621,7 @@ A brute-force attack involves trying possible password or key combinations until
 
 Through this section, I learned about:
 
-- Asymmetric encryption
-- Symmetric encryption
-- RSA
-- Diffie-Hellman key exchange
-- Secure Shell (SSH)
-- Digital signatures
-- Digital certificates
-- PGP/GPG
-- Brute-force attacks
-- Dictionary attacks
-- Cryptography
-- Cryptanalysis
+Asymmetric encryption; Symmetric encryption; RSA; Diffie-Hellman key exchange; Secure Shell (SSH); Digital signatures; Digital certificates; PGP/GPG; Brute-force attacks; Dictionary attacks; Cryptography; Cryptanalysis.
 
 The biggest practical lessons for me were understanding why asymmetric and symmetric cryptography can be used together, working through the mathematics of RSA and Diffie-Hellman, understanding the role of SSH keys, learning how digital signatures and certificates help establish trust and integrity, and successfully managing a GPG private key before decrypting protected data.
 
@@ -669,27 +629,23 @@ The biggest practical lessons for me were understanding why asymmetric and symme
 
 ## TryHackMe Mission Debrief
 
-### Win — GPG
+### Win, GPG
 
 I successfully imported the GPG private key into the keyring and then decrypted the protected message to retrieve the secret word.
 
 Flow:
 
-- Listed Task-7 directory contents
-- Imported GPG private key
-- Decrypted message successfully
+Listed Task-7 directory contents; Imported GPG private key; Decrypted message successfully.
 
-### Win — SSH
+### Win, SSH
 
 I successfully navigated to Task-5, located the SSH private key file, and extracted its contents to identify the algorithm.
 
 Flow:
 
-- Navigated to Task-5 directory
-- Listed files to locate SSH key
-- Inspected private key contents
+Navigated to Task-5 directory; Listed files to locate SSH key; Inspected private key contents.
 
-### Improvement — GPG
+### Improvement, GPG
 
 I initially attempted decryption without first importing the required GPG private key.
 
@@ -699,13 +655,9 @@ The correct sequence was to import the key first and then perform the decryption
 
 Flow:
 
-- Attempted `gpg --decrypt` without the required key
-- Key import was initially omitted
-- Decryption failed with error code 2
+Attempted `gpg --decrypt` without the required key; Key import was initially omitted; Decryption failed with error code 2.
 
 ### Action Points
 
-- Master the GPG keyring workflow.
-- Use `gpg --list-secret-keys` after importing a key to verify that the required secret key is present before attempting decryption.
-- Learn `ssh-keygen` algorithm inspection.
-- Use `ssh-keygen -lf <keyfile>` to extract the algorithm and fingerprint without exposing the entire private key in terminal scrollback.
+Master the GPG keyring workflow.; Use `gpg --list-secret-keys` after importing a key to verify that the required secret key is present before attempting decryption.; Learn `ssh-keygen` algorithm inspection.; Use `ssh-keygen -lf <keyfile>` to extract the algorithm and fingerprint without exposing the entire private key in terminal scrollback.
+

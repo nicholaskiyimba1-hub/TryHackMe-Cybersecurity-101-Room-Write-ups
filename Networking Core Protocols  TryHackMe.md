@@ -8,20 +8,13 @@ The goal was not simply to memorize protocol names and port numbers, but to unde
 
 The protocols covered in this room were:
 
-- DNS — Domain Name System
-- WHOIS
-- HTTP — Hypertext Transfer Protocol
-- HTTPS — Hypertext Transfer Protocol Secure
-- FTP — File Transfer Protocol
-- SMTP — Simple Mail Transfer Protocol
-- POP3 — Post Office Protocol version 3
-- IMAP — Internet Message Access Protocol
+DNS, Domain Name System; WHOIS; HTTP, Hypertext Transfer Protocol; HTTPS, Hypertext Transfer Protocol Secure; FTP, File Transfer Protocol; SMTP, Simple Mail Transfer Protocol; POP3, Post Office Protocol version 3; IMAP, Internet Message Access Protocol.
 
 A major takeaway from this room is that applications such as browsers and email clients are interfaces that communicate with servers using underlying network protocols.
 
 ---
 
-# Task 1 — Introduction
+# Task 1, Introduction
 
 This room is part of the TryHackMe networking learning path:
 
@@ -37,17 +30,13 @@ Networking Secure Protocols
 
 The room assumes knowledge of:
 
-- The OSI model
-- The TCP/IP model
-- Ethernet
-- IP addressing
-- Basic networking concepts
+The OSI model; The TCP/IP model; Ethernet; IP addressing; Basic networking concepts.
 
 The practical exercises were performed using the TryHackMe AttackBox and provided lab machines.
 
 ---
 
-# Task 2 — DNS: Remembering Addresses
+# Task 2, DNS: Remembering Addresses
 
 ## What is DNS?
 
@@ -181,7 +170,7 @@ MX
 
 ---
 
-# Task 3 — WHOIS: Who Owns a Domain?
+# Task 3, WHOIS: Who Owns a Domain?
 
 ## What is WHOIS?
 
@@ -195,14 +184,7 @@ It is **not an acronym**.
 
 A WHOIS lookup can provide information such as:
 
-- Domain name
-- Registrar
-- Creation date
-- Updated date
-- Expiration date
-- Registrant information
-- Registrar contact information
-- Nameservers
+Domain name; Registrar; Creation date; Updated date; Expiration date; Registrant information; Registrar contact information; Nameservers.
 
 The command-line tool can be used with:
 
@@ -226,7 +208,7 @@ Privacy protection can hide some registrant information.
 
 ---
 
-# Task 4 — HTTP(S): Accessing the Web
+# Task 4, HTTP(S): Accessing the Web
 
 ## HTTP
 
@@ -254,13 +236,7 @@ HTTP normally uses:
 TCP port 80
 ```
 
-HTTPS normally uses:
-
-```text
-TCP port 443
-```
-
-HTTPS is HTTP protected using encryption mechanisms such as TLS.
+HTTPS commonly uses TCP port 443 when deployed with HTTP/1.1 or HTTP/2. HTTP/3 uses QUIC over UDP, commonly on port 443. HTTPS is HTTP protected using TLS. The port number alone does not establish which HTTP version or application protocol is in use.
 
 ---
 
@@ -282,9 +258,7 @@ Used to submit data to a server.
 
 Examples include:
 
-- Submitting a form
-- Sending application data
-- Uploading information
+Submitting a form; Sending application data; Uploading information.
 
 ### PUT
 
@@ -356,7 +330,7 @@ This is one of the most important concepts I learned from this room.
 
 ---
 
-# Task 5 — FTP: Transferring Files
+# Task 5, FTP: Transferring Files
 
 ## What is FTP?
 
@@ -364,25 +338,17 @@ This is one of the most important concepts I learned from this room.
 
 Unlike HTTP, which is primarily designed for web communication, FTP is specifically designed for transferring files.
 
-FTP normally uses:
-
-```text
-TCP port 21
-```
-
-FTP uses a control connection and separate data connections for transferring information.
+FTP normally uses TCP port 21 for its control connection and separate data connections for transferring information. The data connection behaviour depends on whether active or passive FTP is used. Traditional FTP does not encrypt its credentials or data, so secure alternatives or FTP protected with TLS are needed when confidentiality is required.
 
 ---
 
 ## Common FTP Commands
 
-| Command | Purpose |
-|---|---|
-| `USER` | Provides username |
-| `PASS` | Provides password |
-| `LIST` | Lists files |
-| `RETR` | Downloads a file |
-| `STOR` | Uploads a file |
+**Command:** `USER`; **Purpose:** Provides username.
+**Command:** `PASS`; **Purpose:** Provides password.
+**Command:** `LIST`; **Purpose:** Lists files.
+**Command:** `RETR`; **Purpose:** Downloads a file.
+**Command:** `STOR`; **Purpose:** Uploads a file.
 
 For example:
 
@@ -421,7 +387,7 @@ The protocol commands are also visible when examining the traffic with tools suc
 
 ---
 
-# Task 6 — SMTP: Sending Email
+# Task 6, SMTP: Sending Email
 
 ## What is SMTP?
 
@@ -429,11 +395,7 @@ The protocol commands are also visible when examining the traffic with tools suc
 
 SMTP is responsible for **sending email**.
 
-SMTP normally uses:
-
-```text
-TCP port 25
-```
+SMTP commonly uses TCP port 25 for mail transfer between mail servers. Mail submission by clients commonly uses port 587 with STARTTLS where configured, while port 465 is used for SMTP submission with implicit TLS.
 
 A simplified email flow is:
 
@@ -523,7 +485,7 @@ QUIT
 
 ---
 
-# Task 7 — POP3: Receiving Email
+# Task 7, POP3: Receiving Email
 
 ## What is POP3?
 
@@ -531,11 +493,7 @@ QUIT
 
 POP3 is designed for retrieving email messages from a mail server.
 
-POP3 normally uses:
-
-```text
-TCP port 110
-```
+POP3 normally uses TCP port 110 without implicit TLS. POP3 over implicit TLS commonly uses TCP port 995. STARTTLS can also be used on port 110 when supported and configured.
 
 The important distinction is:
 
@@ -548,15 +506,13 @@ POP3 → retrieves email
 
 ## Important POP3 Commands
 
-| Command | Purpose |
-|---|---|
-| `USER` | Identifies the user |
-| `PASS` | Provides password |
-| `STAT` | Shows number and total size of messages |
-| `LIST` | Lists messages and sizes |
-| `RETR` | Retrieves a message |
-| `DELE` | Marks a message for deletion |
-| `QUIT` | Ends the session |
+**Command:** `USER`; **Purpose:** Identifies the user.
+**Command:** `PASS`; **Purpose:** Provides password.
+**Command:** `STAT`; **Purpose:** Shows number and total size of messages.
+**Command:** `LIST`; **Purpose:** Lists messages and sizes.
+**Command:** `RETR`; **Purpose:** Retrieves a message.
+**Command:** `DELE`; **Purpose:** Marks a message for deletion.
+**Command:** `QUIT`; **Purpose:** Ends the session.
 
 Example:
 
@@ -599,7 +555,7 @@ Mail server
 
 ---
 
-# Task 8 — IMAP: Synchronising Email
+# Task 8, IMAP: Synchronising Email
 
 ## What is IMAP?
 
@@ -607,11 +563,7 @@ Mail server
 
 IMAP allows email clients to access and **synchronize** messages stored on a mail server.
 
-IMAP normally uses:
-
-```text
-TCP port 143
-```
+IMAP normally uses TCP port 143 without implicit TLS. IMAP over implicit TLS commonly uses TCP port 993. STARTTLS can also be used on port 143 when supported and configured.
 
 ---
 
@@ -764,16 +716,14 @@ Modern email services may use additional security mechanisms such as TLS and mod
 
 # Protocol and Port Cheat Sheet
 
-| Protocol | Full Name | Purpose | Default Port |
-|---|---|---|---:|
-| **DNS** | Domain Name System | Domain → IP resolution | **53** |
-| **HTTP** | Hypertext Transfer Protocol | Web communication | **80** |
-| **HTTPS** | Hypertext Transfer Protocol Secure | Secure web communication | **443** |
-| **FTP** | File Transfer Protocol | File transfer | **21** |
-| **SMTP** | Simple Mail Transfer Protocol | Sending email | **25** |
-| **POP3** | Post Office Protocol version 3 | Retrieving email | **110** |
-| **IMAP** | Internet Message Access Protocol | Email synchronization | **143** |
-| **TELNET** | Telecommunication Network | Remote terminal access | **23** |
+**Protocol:** **DNS**; **Full Name:** Domain Name System; **Purpose:** Domain → IP resolution; **Default Port:** **53**.
+**Protocol:** **HTTP**; **Full Name:** Hypertext Transfer Protocol; **Purpose:** Web communication; **Default Port:** **80**.
+**Protocol:** **HTTPS**; **Full Name:** Hypertext Transfer Protocol Secure; **Purpose:** Secure web communication; **Common Port:** **443** over TCP for HTTP/1.1 and HTTP/2, and UDP for HTTP/3 over QUIC.
+**Protocol:** **FTP**; **Full Name:** File Transfer Protocol; **Purpose:** File transfer; **Default Port:** **21**.
+**Protocol:** **SMTP**; **Full Name:** Simple Mail Transfer Protocol; **Purpose:** Mail transfer; **Common Port:** **25** for server-to-server transfer, with **587** commonly used for message submission.
+**Protocol:** **POP3**; **Full Name:** Post Office Protocol version 3; **Purpose:** Retrieving email; **Common Ports:** **110** without implicit TLS and **995** with implicit TLS.
+**Protocol:** **IMAP**; **Full Name:** Internet Message Access Protocol; **Purpose:** Email synchronization; **Common Ports:** **143** without implicit TLS and **993** with implicit TLS.
+**Protocol:** **TELNET**; **Full Name:** Telecommunication Network; **Purpose:** Remote terminal access; **Default Port:** **23**.
 
 ---
 
@@ -970,12 +920,7 @@ Understanding these protocols is important in cybersecurity because network traf
 
 For example, when analyzing traffic with Wireshark, an analyst can identify:
 
-- DNS queries
-- HTTP requests
-- FTP commands
-- SMTP conversations
-- POP3 authentication
-- IMAP commands
+DNS queries; HTTP requests; FTP commands; SMTP conversations; POP3 authentication; IMAP commands.
 
 Unencrypted protocols can potentially expose sensitive information.
 
@@ -1035,15 +980,5 @@ This knowledge provides a foundation for understanding network traffic, troubles
 
 **Main areas covered:**
 
-- DNS
-- WHOIS
-- HTTP/HTTPS
-- FTP
-- SMTP
-- POP3
-- IMAP
-- TCP ports
-- Client/server communication
-- Email protocols
-- Network protocol analysis
-- Manual protocol interaction
+DNS; WHOIS; HTTP/HTTPS; FTP; SMTP; POP3; IMAP; TCP ports; Client/server communication; Email protocols; Network protocol analysis; Manual protocol interaction.
+

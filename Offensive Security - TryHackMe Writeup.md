@@ -10,11 +10,7 @@ This room serves as an introduction to ethical hacking by explaining how securit
 
 # Learning Objectives
 
-* Understand what Offensive Security is
-* Differentiate ethical hackers from malicious attackers
-* Learn the purpose of penetration testing
-* Understand the ethical and legal aspects of offensive security
-* Gain familiarity with the stages of an ethical hacking engagement
+Understand what Offensive Security is; Differentiate ethical hackers from malicious attackers; Learn the purpose of penetration testing; Understand the ethical and legal aspects of offensive security; Gain familiarity with the stages of an ethical hacking engagement.
 
 ---
 
@@ -44,12 +40,7 @@ Penetration testing is a controlled security assessment where an ethical hacker 
 
 The process typically includes:
 
-* Planning and defining the scope
-* Information gathering
-* Vulnerability identification
-* Exploitation
-* Reporting findings
-* Providing remediation recommendations
+Planning and defining the scope; Information gathering; Vulnerability identification; Exploitation; Reporting findings; Providing remediation recommendations.
 
 The ultimate goal is to improve an organization's overall security.
 
@@ -59,11 +50,7 @@ The ultimate goal is to improve an organization's overall security.
 
 Throughout this room, I gained an understanding of:
 
-* The purpose of offensive security
-* Ethical hacking principles
-* Penetration testing fundamentals
-* Responsible vulnerability assessment
-* The importance of authorization before testing systems
+The purpose of offensive security; Ethical hacking principles; Penetration testing fundamentals; Responsible vulnerability assessment; The importance of authorization before testing systems.
 
 Although this room focused on foundational concepts rather than technical exploitation, it established the mindset required for future offensive security learning.
 
@@ -75,11 +62,7 @@ This room briefly introduced the concept of security testing tools commonly used
 
 Examples include:
 
-* Nmap
-* Burp Suite
-* Metasploit
-* Gobuster
-* Hydra
+Nmap; Burp Suite; Metasploit; Gobuster; Hydra.
 
 While these tools were not used directly in this room, understanding their role provides context for future hands-on labs.
 
@@ -89,11 +72,7 @@ While these tools were not used directly in this room, understanding their role 
 
 Offensive Security is used to:
 
-* Identify vulnerabilities before attackers do
-* Validate security controls
-* Improve organizational security posture
-* Meet regulatory and compliance requirements
-* Support secure software and infrastructure development
+Identify vulnerabilities before attackers do; Validate security controls; Improve organizational security posture; Meet regulatory and compliance requirements; Support secure software and infrastructure development.
 
 Organizations regularly hire penetration testers to perform authorized assessments and uncover security weaknesses.
 
@@ -147,12 +126,7 @@ It also helps defensive security professionals better understand attacker techni
 
 # Practical Skills Gained
 
-* Understanding offensive security principles
-* Ethical hacking awareness
-* Penetration testing fundamentals
-* Security assessment lifecycle
-* Security ethics and legal considerations
-* Cybersecurity terminology
+Understanding offensive security principles; Ethical hacking awareness; Penetration testing fundamentals; Security assessment lifecycle; Security ethics and legal considerations; Cybersecurity terminology.
 
 ---
 

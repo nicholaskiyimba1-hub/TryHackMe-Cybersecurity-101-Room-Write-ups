@@ -357,7 +357,7 @@ Only the character `a`.
 
 Characters from the specified set.
 
-The exact behavior of a rule depends on how the rule syntax is constructed.
+The exact behaviour of a rule depends on the complete John rule expression and the character-class syntax used. A character class defines which characters a rule command may select; it does not by itself describe the whole transformation.
 
 ## Using custom rules
 

@@ -88,14 +88,9 @@ I also learned how different systems store their logs before those logs reach th
 
 On **Windows**, I learned about the **Event Viewer**, where Windows events can be viewed. Windows assigns event IDs to different types of activities, which helps analysts identify and investigate particular events.
 
-On **Linux**, I learned that logs are commonly stored under `/var/log`. Some examples I encountered included:
+On **Linux**, I learned that logs are commonly stored under `/var/log`. Some examples I encountered included `/var/log/auth.log` on Debian-based systems and `/var/log/secure` on some Red Hat-based systems for authentication-related events. Cron and kernel messages may be recorded in files such as `/var/log/cron`, `/var/log/cron.log`, or `/var/log/kern.log`, depending on the distribution and logging configuration. Apache HTTP server logs are commonly stored in a directory such as `/var/log/apache2` or `/var/log/httpd`, depending on the distribution. These paths are not universal, and the actual location should be confirmed on the system being investigated.
 
-- `/var/log/httpd` for HTTP-related logs
-- `/var/log/cron` for cron-related events
-- `/var/log/auth.log` and `/var/log/secure` for authentication-related logs
-- `/var/log/kern` for kernel-related events
-
-I also learned that **web servers** generate logs containing information about requests, responses, errors, and other web activity. Apache logs, for example, can commonly be found under locations such as `/var/log/apache` or `/var/log/httpd`.
+I also learned that **web servers** generate logs containing information about requests, responses, errors, and other web activity. Apache logs, for example, can commonly be found under `/var/log/apache2` on Debian-based systems or `/var/log/httpd` on some Red Hat-based systems.
 
 This helped me connect what I had previously learned about Linux and network activity with SIEM monitoring.
 

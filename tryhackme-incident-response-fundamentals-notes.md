@@ -64,7 +64,7 @@ Lessons learned takes place after the incident has been handled. The response te
 
 ## The NIST Incident Response Framework
 
-The NIST framework presented in the room groups the work into four broad phases. Preparation establishes readiness before an incident. Detection and analysis identifies suspicious activity and determines whether an incident has occurred. Containment, eradication, and recovery covers limiting the impact, removing the threat, and restoring affected systems. Post-incident activity reviews the response and identifies improvements.
+The room teaches the four-phase incident-handling lifecycle associated with the earlier NIST SP 800-61 Revision 2: Preparation; Detection and Analysis; Containment, Eradication, and Recovery; and Post-Incident Activity. This is useful historical and instructional context, but it is no longer the current NIST publication. NIST SP 800-61 Revision 3, published in April 2025, supersedes Revision 2 and aligns incident response with the six functions of the NIST Cybersecurity Framework 2.0: Govern, Identify, Protect, Detect, Respond, and Recover. In Rev. 3, Govern, Identify, and Protect support preparedness and risk management; Detect, Respond, and Recover form the incident-response lifecycle, with continuous improvement informing the functions. I should distinguish the older four-phase model taught in the room from current NIST guidance.
 
 The SANS lessons learned phase corresponds to NIST post-incident activity. When an organisation defines how it will apply a framework in its own environment, the resulting documented approach forms part of its incident response plan.
 

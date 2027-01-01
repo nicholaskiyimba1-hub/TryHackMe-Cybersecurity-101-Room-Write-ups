@@ -10,23 +10,11 @@ While Wireshark provides a graphical interface for inspecting packets, tcpdump p
 
 The room covered:
 
-- Basic packet capture
-- Network-interface selection
-- Saving and reading packet captures
-- Limiting packet counts
-- Numeric address and port output
-- Protocol, host, and port filtering
-- Logical filter operators
-- Packet-size filtering
-- TCP flag filtering
-- Binary operations
-- Link-layer/MAC address inspection
-- ASCII and hexadecimal packet display
-- Combining tcpdump with Linux shell tools such as `wc`
+Basic packet capture; Network-interface selection; Saving and reading packet captures; Limiting packet counts; Numeric address and port output; Protocol, host, and port filtering; Logical filter operators; Packet-size filtering; TCP flag filtering; Binary operations; Link-layer/MAC address inspection; ASCII and hexadecimal packet display; Combining tcpdump with Linux shell tools such as `wc`.
 
 ---
 
-# Task 1 — Introduction
+# Task 1, Introduction
 
 The room began by introducing tcpdump as a command-line utility for capturing and inspecting network traffic.
 
@@ -46,7 +34,7 @@ Running tcpdump without arguments can confirm that the program is installed, but
 
 ---
 
-# Task 2 — Basic Packet Capture
+# Task 2, Basic Packet Capture
 
 ## 2.1 Selecting a Network Interface
 
@@ -91,8 +79,7 @@ Example output may contain:
 
 Here:
 
-- `lo` is the loopback interface.
-- `ens5` is a network interface used for network communication.
+`lo` is the loopback interface.; `ens5` is a network interface used for network communication.
 
 The important lesson is that the interface name depends on the system. It might be `eth0`, `ens5`, `wlan0`, `wlo1`, or another name.
 
@@ -118,10 +105,7 @@ One important behavior is that when `-w` is used, tcpdump does not display the n
 
 This is useful when:
 
-- Traffic needs to be analyzed later.
-- Another analyst needs the capture.
-- The capture will be opened in Wireshark.
-- A security investigation requires evidence to be preserved.
+Traffic needs to be analyzed later.; Another analyst needs the capture.; The capture will be opened in Wireshark.; A security investigation requires evidence to be preserved.
 
 ---
 
@@ -197,8 +181,7 @@ The room's question asking which option displays addresses only in numeric forma
 
 The `-nn` option disables both:
 
-- IP/hostname resolution
-- Port/service-name resolution
+IP/hostname resolution; Port/service-name resolution.
 
 Example:
 
@@ -262,7 +245,7 @@ More verbosity can be useful when investigating protocol fields, although excess
 
 ---
 
-# Task 3 — Filtering Expressions
+# Task 3, Filtering Expressions
 
 Capturing all network traffic is often impractical.
 
@@ -282,8 +265,7 @@ tcpdump host 192.168.1.10
 
 This includes packets:
 
-- from the host
-- to the host
+from the host; to the host.
 
 A hostname can also be used:
 
@@ -567,7 +549,7 @@ Therefore, when asked to identify the hostname/subdomain appearing in a DNS quer
 
 ---
 
-# Task 4 — Advanced Filtering
+# Task 4, Advanced Filtering
 
 Task 4 introduced more advanced packet filtering.
 
@@ -613,7 +595,7 @@ This focuses on large TCP packets.
 
 Task 4 introduced three important binary operations.
 
-## AND — `&`
+## AND, `&`
 
 ```text
 1 & 1 = 1
@@ -626,7 +608,7 @@ The result is `1` only when both input bits are `1`.
 
 ---
 
-## OR — `|`
+## OR, `|`
 
 ```text
 1 | 1 = 1
@@ -639,7 +621,7 @@ The result is `1` when at least one input bit is `1`.
 
 ---
 
-## NOT — `!`
+## NOT, `!`
 
 NOT reverses a bit:
 
@@ -662,9 +644,7 @@ proto[expr:size]
 
 Where:
 
-- `proto` identifies the protocol.
-- `expr` represents the byte offset.
-- `size` specifies how many bytes to inspect.
+`proto` identifies the protocol.; `expr` represents the byte offset.; `size` specifies how many bytes to inspect.
 
 For example:
 
@@ -802,7 +782,7 @@ This demonstrates how bitwise operations can be used to build precise filters.
 
 ---
 
-# Task 5 — Displaying Packets
+# Task 5, Displaying Packets
 
 Task 5 focused on changing how tcpdump displays packets.
 
@@ -812,7 +792,7 @@ Display options determine **how those packets are shown**.
 
 ---
 
-# 5.1 Quick Output — `-q`
+# 5.1 Quick Output, `-q`
 
 ```bash
 tcpdump -q
@@ -830,7 +810,7 @@ This is useful when scanning large amounts of traffic quickly.
 
 ---
 
-# 5.2 Link-Level Header — `-e`
+# 5.2 Link-Level Header, `-e`
 
 ```bash
 tcpdump -e
@@ -840,10 +820,7 @@ The `-e` option displays link-layer information.
 
 On Ethernet networks this includes:
 
-- Source MAC address
-- Destination MAC address
-- Ethernet type
-- Ethernet frame length
+Source MAC address; Destination MAC address; Ethernet type; Ethernet frame length.
 
 For example:
 
@@ -857,15 +834,11 @@ The address after `>` is the destination MAC address.
 
 This makes `-e` particularly useful when investigating:
 
-- ARP
-- DHCP
-- Local Ethernet traffic
-- Device identities
-- Suspicious traffic at Layer 2
+ARP; DHCP; Local Ethernet traffic; Device identities; Suspicious traffic at Layer 2.
 
 ---
 
-# 5.3 ASCII Output — `-A`
+# 5.3 ASCII Output, `-A`
 
 ```bash
 tcpdump -A
@@ -886,7 +859,7 @@ However, encrypted or compressed data will generally not become readable simply 
 
 ---
 
-# 5.4 Hexadecimal Output — `-xx`
+# 5.4 Hexadecimal Output, `-xx`
 
 ```bash
 tcpdump -xx
@@ -910,7 +883,7 @@ This allows packet bytes to be examined at a low level.
 
 ---
 
-# 5.5 Hexadecimal + ASCII — `-X`
+# 5.5 Hexadecimal + ASCII, `-X`
 
 ```bash
 tcpdump -X
@@ -930,7 +903,7 @@ This is useful because hexadecimal shows the raw bytes while ASCII helps identif
 
 ---
 
-# Task 6 — Conclusion / Mission Debrief
+# Task 6, Conclusion / Mission Debrief
 
 The final task reinforced the practical skills covered throughout the room.
 
@@ -992,10 +965,7 @@ Count the matches
 
 This type of filtering can be useful when investigating:
 
-- Connection failures
-- Unexpected connection termination
-- Reset patterns
-- Potential network or application problems
+Connection failures; Unexpected connection termination; Reset patterns; Potential network or application problems.
 
 ---
 
@@ -1035,7 +1005,7 @@ They need to understand the filtering logic and know how to quickly reference th
 
 ---
 
-# Action Point 1 — Size-Based Filtering
+# Action Point 1, Size-Based Filtering
 
 The room recommended expanding size-based filtering.
 
@@ -1073,7 +1043,7 @@ The general principle is:
 
 ---
 
-# Action Point 2 — Mastering Link-Layer Headers
+# Action Point 2, Mastering Link-Layer Headers
 
 The room also recommended becoming comfortable with:
 
@@ -1308,26 +1278,7 @@ This is much more powerful than simply running tcpdump without filters.
 
 The most important concepts I gained from this room are:
 
-1. **Tcpdump is a command-line packet capture and analysis tool.**
-2. `-i` selects the network interface.
-3. `-w` saves packets to a capture file.
-4. `-r` reads an existing capture.
-5. `-c` limits the number of captured packets.
-6. `-n` prevents IP address resolution.
-7. `-nn` prevents both IP and port/service resolution.
-8. Host, port, and protocol filters reduce irrelevant traffic.
-9. `and`, `or`, and `not` allow filters to be combined.
-10. Packet-size filters can isolate unusually large or small packets.
-11. `tcp[tcpflags]` allows TCP flag analysis.
-12. `== tcp-rst` can isolate packets where RST is the only flag set.
-13. `-e` exposes link-layer information such as MAC addresses.
-14. `-A` displays packet data as ASCII.
-15. `-xx` displays packet data in hexadecimal.
-16. `-X` displays hexadecimal and ASCII together.
-17. The Linux pipe operator `|` allows tcpdump output to be processed by other commands.
-18. `wc -l` can be used to count matching tcpdump output.
-19. Correct filter syntax and case matter.
-20. `man tcpdump` and `man pcap-filter` are valuable references when constructing unfamiliar filters.
+**Tcpdump is a command-line packet capture and analysis tool.**; `-i` selects the network interface.; `-w` saves packets to a capture file.; `-r` reads an existing capture.; `-c` limits the number of captured packets.; `-n` prevents IP address resolution.; `-nn` prevents both IP and port/service resolution.; Host, port, and protocol filters reduce irrelevant traffic.; `and`, `or`, and `not` allow filters to be combined.; Packet-size filters can isolate unusually large or small packets.; `tcp[tcpflags]` allows TCP flag analysis.; `== tcp-rst` can isolate packets where RST is the only flag set.; `-e` exposes link-layer information such as MAC addresses.; `-A` displays packet data as ASCII.; `-xx` displays packet data in hexadecimal.; `-X` displays hexadecimal and ASCII together.; The Linux pipe operator `|` allows tcpdump output to be processed by other commands.; `wc -l` can be used to count matching tcpdump output.; Correct filter syntax and case matter.; `man tcpdump` and `man pcap-filter` are valuable references when constructing unfamiliar filters.
 
 ---
 
@@ -1345,13 +1296,7 @@ tcpdump -r traffic.pcap "tcp[tcpflags] == tcp-rst" -n | wc -l
 
 combines several concepts:
 
-- Reading a PCAP
-- Filtering TCP
-- Accessing the TCP flags field
-- Performing an exact flag comparison
-- Avoiding address resolution
-- Piping command output
-- Counting the resulting packets
+Reading a PCAP; Filtering TCP; Accessing the TCP flags field; Performing an exact flag comparison; Avoiding address resolution; Piping command output; Counting the resulting packets.
 
 That demonstrates a much more practical approach to network analysis than simply viewing packets one by one.
 

@@ -14,14 +14,7 @@ The first task introduced me to CyberChef and its purpose.
 
 I learned that CyberChef can be used to perform different operations on data. Some of these operations include:
 
-- Encoding
-- Decoding
-- Encryption
-- Decryption
-- Data conversion
-- Data extraction
-- Hashing
-- Compression and decompression
+Encoding; Decoding; Encryption; Decryption; Data conversion; Data extraction; Hashing; Compression and decompression.
 
 Rather than being limited to one specific purpose, CyberChef provides many different operations in one interface.
 
@@ -41,10 +34,7 @@ The third task introduced the main parts of the CyberChef interface.
 
 The main areas I learned about were:
 
-- Operations
-- Recipe
-- Input
-- Output
+Operations; Recipe; Input; Output.
 
 There is also a **Bake** button used to process the recipe against the input.
 
@@ -98,27 +88,27 @@ For example, during a forensic investigation, I might encounter a string that lo
 
 My general approach is:
 
-1. **Determine the objective**
+**Determine the objective**.
 
    I first identify what I am trying to find or accomplish.
 
-2. **Examine the input**
+**Examine the input**.
 
    I place the suspicious or unfamiliar data into CyberChef's Input section.
 
-3. **Identify the likely data format**
+**Identify the likely data format**.
 
    I examine the characteristics of the data and consider whether it could be encoded, encrypted, hashed, URL-encoded, or represented in another format.
 
-4. **Choose an appropriate operation**
+**Choose an appropriate operation**.
 
    I select an operation that matches my understanding of the data.
 
-5. **Bake the recipe**
+**Bake the recipe**.
 
    I process the input and examine the resulting output.
 
-6. **Validate the result**
+**Validate the result**.
 
    If the output is not meaningful, I reassess the input and the operation instead of blindly assuming that the transformation was correct.
 
@@ -134,9 +124,7 @@ The Extractors operations can be used to identify specific types of information 
 
 Some examples I worked with were:
 
-- **Extract IP addresses:** Identifies IPv4 and IPv6 addresses in the input.
-- **Extract URLs:** Identifies URLs contained within the input.
-- **Extract email addresses:** Identifies email addresses contained within the input.
+**Extract IP addresses:** Identifies IPv4 and IPv6 addresses in the input.; **Extract URLs:** Identifies URLs contained within the input.; **Extract email addresses:** Identifies email addresses contained within the input.
 
 This can be useful when a large block of text contains information that I need to extract quickly.
 
@@ -380,22 +368,7 @@ The important part is connecting the appearance and characteristics of the data 
 
 After completing the **CyberChef: The Basics** room, I learned:
 
-- CyberChef is a web-based data analysis and transformation tool.
-- CyberChef can also be downloaded and used offline through a browser.
-- A **Recipe** contains the operations that will be applied to the input.
-- The **Input** contains the data being analysed or transformed.
-- The **Output** displays the result of the recipe.
-- **Bake** processes the recipe against the input.
-- Data should be examined before selecting an operation.
-- Encoding, encryption, and hashing are different concepts.
-- Extractors can identify information such as IP addresses, URLs, and email addresses.
-- Unix timestamps can be converted between timestamp and human-readable formats.
-- URL decoding can convert percent-encoded data back into readable characters.
-- Concatenation means joining separate pieces of data together.
-- Base64 works with groups of **6 bits**, not 6 characters.
-- Binary numbers can be converted to decimal using powers of two.
-- Base64 uses decimal values from 0 to 63 to map binary groups to its character set.
-- Padding is used when the data does not fit evenly into the required Base64 structure.
+CyberChef is a web-based data analysis and transformation tool.; CyberChef can also be downloaded and used offline through a browser.; A **Recipe** contains the operations that will be applied to the input.; The **Input** contains the data being analysed or transformed.; The **Output** displays the result of the recipe.; **Bake** processes the recipe against the input.; Data should be examined before selecting an operation.; Encoding, encryption, and hashing are different concepts.; Extractors can identify information such as IP addresses, URLs, and email addresses.; Unix timestamps can be converted between timestamp and human-readable formats.; URL decoding can convert percent-encoded data back into readable characters.; Concatenation means joining separate pieces of data together.; Base64 works with groups of **6 bits**, not 6 characters.; Binary numbers can be converted to decimal using powers of two.; Base64 uses decimal values from 0 to 63 to map binary groups to its character set.; Padding is used when the data does not fit evenly into the required Base64 structure.
 
 ## Conclusion
 

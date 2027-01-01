@@ -12,7 +12,7 @@ This task gave a short history of Windows. It has been around since 1985 and is 
 
 I learned about how Windows has evolved over the years: Windows XP was popular for a long time, then Windows Vista was released as a major overhaul but was not well received. Windows 7 followed and was much more successful, then Windows 8.x came and went quickly, and eventually Windows 10 and now Windows 11 became the current versions for desktop computers. On the server side, the current version is Windows Server 2025.
 
-Windows 11 comes in two editions, Home and Pro, and one of the differences is that Pro supports BitLocker device encryption, which is not available on the Home edition.
+Windows 11 is available in multiple editions, including Home and Pro. Some security and management features differ by edition. BitLocker management features are available in Pro and higher editions, while some Home devices support a more limited form of Device Encryption when hardware and configuration requirements are met.
 
 ## Task 2: The Desktop GUI
 
@@ -20,13 +20,7 @@ This task covered the Windows Desktop, which is the graphical interface that app
 
 I went through the main components that make up the desktop environment:
 
-- **The Desktop** – where shortcuts to programs, folders, and files are placed for quick access. Right-clicking the desktop brings up a menu to change icon size, arrangement, and to create new items. Display and personalization settings (like screen resolution and wallpaper) can also be changed from here.
-- **The Start Menu** – opened by clicking the Windows logo. It is split into sections: account shortcuts (like locking the screen or signing out), a list of recently added and all installed apps in alphabetical order, and tiles for pinned apps and programs on the right side.
-- **The Search Box (Cortana)** – used to search for apps, files, and settings.
-- **Task View** – shows open windows and virtual desktops.
-- **The Taskbar** – shows any open apps, folders, or files, and provides a preview thumbnail when hovering over an icon. Right-clicking the taskbar lets me enable or disable different taskbar components.
-- **Toolbars** – additional shortcuts that can be enabled on the taskbar.
-- **The Notification Area** – usually at the bottom right, showing the date, time, and icons like volume and network status. Icons here can be added or removed through taskbar settings.
+**The Desktop** – where shortcuts to programs, folders, and files are placed for quick access. Right-clicking the desktop brings up a menu to change icon size, arrangement, and to create new items. Display and personalization settings (like screen resolution and wallpaper) can also be changed from here.; **The Start Menu** – opened by clicking the Windows logo. It is split into sections: account shortcuts (like locking the screen or signing out), a list of recently added and all installed apps in alphabetical order, and tiles for pinned apps and programs on the right side.; **The Search Box (Cortana)** – used to search for apps, files, and settings.; **Task View** – shows open windows and virtual desktops.; **The Taskbar** – shows any open apps, folders, or files, and provides a preview thumbnail when hovering over an icon. Right-clicking the taskbar lets me enable or disable different taskbar components.; **Toolbars** – additional shortcuts that can be enabled on the taskbar.; **The Notification Area** – usually at the bottom right, showing the date, time, and icons like volume and network status. Icons here can be added or removed through taskbar settings.
 
 ## Task 3: Introduction to Windows (Lab Setup)
 
@@ -36,12 +30,9 @@ For this task I started the lab machine, which is a Windows Server 2019 Standard
 
 This task introduced NTFS (New Technology File System), which is the file system used by modern Windows installations. Before NTFS, Windows used FAT16/FAT32 and HPFS. FAT partitions are still commonly found today, but usually on USB drives and memory cards rather than on the main drive of a Windows computer.
 
-NTFS is a journaling file system, meaning it can repair files and folders automatically after a failure using information stored in a log. This is something FAT is not able to do. NTFS also improved on older file systems by:
+NTFS is a journaling file system. It records metadata changes in a transaction log so that the file system can recover to a consistent state after certain failures. This does not mean NTFS can automatically repair damaged file contents, and journaling does not prevent every kind of data loss. NTFS also improved on older file systems by:
 
-- Supporting files larger than 4GB
-- Allowing specific permissions to be set on folders and files
-- Supporting folder and file compression
-- Supporting encryption (Encrypting File System)
+Supporting files larger than 4GB; Allowing specific permissions to be set on folders and files; Supporting folder and file compression; Supporting encryption (Encrypting File System).
 
 NTFS permissions include Full control, Modify, Read & Execute, List folder contents, Read, and Write. To view these permissions, I right-click a file or folder, go to Properties, then the Security tab, and select a user or group to see their assigned permissions.
 
@@ -57,8 +48,7 @@ Inside the Windows folder is the System32 folder, which holds files that are cri
 
 This task covered the two main types of local Windows accounts:
 
-- **Administrator** – can make system-level changes such as adding or removing users, modifying groups, and changing system settings.
-- **Standard User** – can only make changes within their own files and folders, and cannot perform system-level changes like installing programs.
+**Administrator** – can make system-level changes such as adding or removing users, modifying groups, and changing system settings.; **Standard User** – can only make changes within their own files and folders, and cannot perform system-level changes like installing programs.
 
 I checked the existing accounts on the system through Start Menu search for "Other User", which opens Settings > Other users. Since I was logged in as an administrator, I had the option to add someone else to the PC, an option a standard user would not see.
 
@@ -92,14 +82,7 @@ I opened it by right-clicking the taskbar, and by default it opens in a simple v
 
 By the end of this room, I had a much better general understanding of:
 
-- The history and evolution of Windows editions
-- The layout and components of the Windows desktop
-- How NTFS works and what makes it different from older file systems
-- The purpose of the Windows and System32 folders
-- The difference between administrator and standard user accounts, and how user profiles and groups work
-- How User Account Control protects the system from unauthorized changes
-- Where to go for basic and advanced system settings
-- How to use Task Manager to monitor running processes and performance
+The history and evolution of Windows editions; The layout and components of the Windows desktop; How NTFS works and what makes it different from older file systems; The purpose of the Windows and System32 folders; The difference between administrator and standard user accounts, and how user profiles and groups work; How User Account Control protects the system from unauthorized changes; Where to go for basic and advanced system settings; How to use Task Manager to monitor running processes and performance.
 
 This room was a good foundation for understanding how a Windows system is put together, which I know will be useful as I move into more security-focused Windows rooms. I completed this room myself as part of my personal TryHackMe learning path.
 

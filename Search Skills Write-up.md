@@ -14,15 +14,7 @@ This room covered how to use specialized cybersecurity search tools, vulnerabili
 
 After completing this room, I was able to:
 
-- Understand why research is a core cybersecurity skill.
-- Use Google effectively for technical searches.
-- Search internet-facing assets using Shodan.
-- Analyze files, URLs, and hashes with VirusTotal.
-- Research vulnerabilities using CVE databases.
-- Read Linux documentation using the `man` command.
-- Use GitHub as a learning and research platform.
-- Locate trusted technical documentation.
-- Develop a structured approach to solving technical problems.
+Understand why research is a core cybersecurity skill.; Use Google effectively for technical searches.; Search internet-facing assets using Shodan.; Analyze files, URLs, and hashes with VirusTotal.; Research vulnerabilities using CVE databases.; Read Linux documentation using the `man` command.; Use GitHub as a learning and research platform.; Locate trusted technical documentation.; Develop a structured approach to solving technical problems.
 
 ---
 
@@ -36,12 +28,7 @@ Instead of relying solely on memory, professionals know **where** and **how** to
 
 Good research skills improve:
 
-- Incident response
-- Penetration testing
-- Threat hunting
-- Malware analysis
-- Vulnerability management
-- System administration
+Incident response; Penetration testing; Threat hunting; Malware analysis; Vulnerability management; System administration.
 
 ---
 
@@ -51,19 +38,11 @@ Google remains one of the most powerful research tools when used correctly.
 
 Examples include searching for:
 
-- Error messages
-- Command syntax
-- CVE identifiers
-- Software documentation
-- Network protocols
+Error messages; Command syntax; CVE identifiers; Software documentation; Network protocols.
 
 Good searches use:
 
-- Exact keywords
-- Quotation marks
-- File types
-- Vendor names
-- Operating system versions
+Exact keywords; Quotation marks; File types; Vendor names; Operating system versions.
 
 ---
 
@@ -75,22 +54,11 @@ Shodan is a search engine for internet-connected devices.
 
 Unlike Google, which indexes websites, Shodan indexes:
 
-- Servers
-- Routers
-- Webcams
-- Industrial control systems
-- IoT devices
-- Firewalls
-- Public services
+Servers; Routers; Webcams; Industrial control systems; IoT devices; Firewalls; Public services.
 
 ### Why It Matters
 
-Security professionals use Shodan to:
-
-- Discover exposed assets
-- Audit public infrastructure
-- Identify vulnerable services
-- Understand attack surfaces
+Security professionals may use Shodan to discover exposed assets, audit infrastructure they are authorized to assess, identify publicly reachable services, and understand an organization's external attack surface. Finding a device in Shodan does not itself authorize testing or interaction with that device.
 
 ---
 
@@ -98,25 +66,13 @@ Security professionals use Shodan to:
 
 ### What is VirusTotal?
 
-VirusTotal is an online malware analysis platform that scans:
-
-- Files
-- URLs
-- Domains
-- IP addresses
-- File hashes
-
-using dozens of antivirus engines and threat intelligence feeds.
+VirusTotal is an online service that analyzes submitted files, URLs, domains, and IP addresses using multiple antivirus engines and other threat-intelligence sources. A file hash can also be searched to check whether VirusTotal already has information about that sample. Uploading a file may share it with VirusTotal and its security partners or community, depending on the service and settings, so confidential, personal, or proprietary files should not be submitted without authorization. Searching a hash first can sometimes provide useful information without uploading the file itself.
 
 ### Why It Matters
 
 VirusTotal helps analysts:
 
-- Investigate suspicious files
-- Check URL reputation
-- Validate Indicators of Compromise (IOCs)
-- Research malware
-- Support incident response
+Investigate suspicious files; Check URL reputation; Validate Indicators of Compromise (IOCs); Research malware; Support incident response.
 
 ---
 
@@ -138,11 +94,7 @@ CVE-2024-3094
 
 CVE databases help professionals:
 
-- Research vulnerabilities
-- Understand affected software
-- Prioritize patching
-- Study exploit details
-- Improve vulnerability management
+Research vulnerabilities; Understand affected software; Prioritize patching; Study exploit details; Improve vulnerability management.
 
 ---
 
@@ -162,10 +114,7 @@ man grep
 
 Manual pages explain:
 
-- Command syntax
-- Available options
-- Examples
-- Usage
+Command syntax; Available options; Examples; Usage.
 
 Reading official documentation is one of the fastest ways to solve Linux problems.
 
@@ -179,12 +128,7 @@ It is one of the largest cybersecurity knowledge bases available.
 
 Professionals use GitHub to:
 
-- Publish security tools
-- Share writeups
-- Learn scripting
-- Study open-source projects
-- Discover proof-of-concept exploits
-- Build professional portfolios
+Publish security tools; Share writeups; Learn scripting; Study open-source projects; Discover proof-of-concept exploits; Build professional portfolios.
 
 Maintaining an active GitHub profile demonstrates technical growth and continuous learning.
 
@@ -194,28 +138,13 @@ Maintaining an active GitHub profile demonstrates technical growth and continuou
 
 During this room, I learned how to:
 
-- Research technical problems efficiently.
-- Use Google for cybersecurity research.
-- Search internet-connected assets using Shodan.
-- Analyze suspicious files with VirusTotal.
-- Research vulnerabilities using CVE databases.
-- Navigate Linux documentation using `man`.
-- Locate official vendor documentation.
-- Explore cybersecurity projects on GitHub.
-- Identify trusted technical resources.
-- Apply OSINT principles during technical investigations.
+Research technical problems efficiently.; Use Google for cybersecurity research.; Search internet-connected assets using Shodan.; Analyze suspicious files with VirusTotal.; Research vulnerabilities using CVE databases.; Navigate Linux documentation using `man`.; Locate official vendor documentation.; Explore cybersecurity projects on GitHub.; Identify trusted technical resources.; Apply OSINT principles during technical investigations.
 
 ---
 
 # Tools Introduced
 
-- Google Search
-- Shodan
-- VirusTotal
-- CVE Database
-- Linux `man` pages
-- GitHub
-- Official technical documentation
+Google Search; Shodan; VirusTotal; CVE Database; Linux `man` pages; GitHub; Official technical documentation.
 
 ---
 
@@ -225,11 +154,7 @@ One of the biggest lessons from this room is that cybersecurity professionals ar
 
 Instead, they become experts at:
 
-- Finding reliable information quickly
-- Verifying technical sources
-- Using specialized security platforms
-- Reading official documentation
-- Applying research to solve real-world security problems
+Finding reliable information quickly; Verifying technical sources; Using specialized security platforms; Reading official documentation; Applying research to solve real-world security problems.
 
 Strong research skills significantly improve efficiency in every cybersecurity role.
 
@@ -239,7 +164,7 @@ Strong research skills significantly improve efficiency in every cybersecurity r
 
 This room completely changed how I think about learning cybersecurity.
 
-I realized that becoming a good security professional is not about memorizing every command or vulnerability—it's about knowing where to find accurate information quickly.
+I realized that becoming a good security professional is not about memorizing every command or vulnerability, it's about knowing where to find accurate information quickly.
 
 Learning platforms like Shodan, VirusTotal, CVE databases, Linux manual pages, and GitHub showed me the importance of using trusted resources to investigate problems and continue learning independently.
 
@@ -249,13 +174,11 @@ These research skills will support every future area of cybersecurity that I stu
 
 # Room Information
 
-| Category | Information |
-|----------|-------------|
-| Platform | TryHackMe |
-| Room | Search Skills |
-| Difficulty | Beginner |
-| Learning Path | Pre Security |
-| Focus | Cybersecurity Research & Technical Documentation |
+**Category:** Platform; **Information:** TryHackMe.
+**Category:** Room; **Information:** Search Skills.
+**Category:** Difficulty; **Information:** Beginner.
+**Category:** Learning Path; **Information:** Pre Security.
+**Category:** Focus; **Information:** Cybersecurity Research & Technical Documentation.
 
 ---
 

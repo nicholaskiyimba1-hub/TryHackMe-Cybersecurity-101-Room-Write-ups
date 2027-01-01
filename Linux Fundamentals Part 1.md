@@ -14,17 +14,7 @@ This room marked my first practical experience interacting entirely with a Linux
 
 After completing this room, I was able to:
 
-- Understand where Linux is used in modern technology.
-- Learn the difference between Linux distributions.
-- Navigate a Linux filesystem using the command line.
-- Identify the current working directory.
-- List directories and files.
-- Read file contents.
-- Search for files efficiently.
-- Search inside files using pattern matching.
-- Understand recursive searching.
-- Learn important Linux shell operators.
-- Gain confidence using the Linux terminal.
+Understand where Linux is used in modern technology.; Learn the difference between Linux distributions.; Navigate a Linux filesystem using the command line.; Identify the current working directory.; List directories and files.; Read file contents.; Search for files efficiently.; Search inside files using pattern matching.; Understand recursive searching.; Learn important Linux shell operators.; Gain confidence using the Linux terminal.
 
 ---
 
@@ -36,15 +26,7 @@ The room begins by explaining what Linux is and why it dominates modern computin
 
 Linux powers:
 
-- Web servers
-- Cloud infrastructure
-- Android devices
-- Smart appliances
-- Enterprise servers
-- Industrial control systems
-- Point of Sale (PoS) systems
-- Traffic management systems
-- Supercomputers
+Web servers; Cloud infrastructure; Android devices; Smart appliances; Enterprise servers; Industrial control systems; Point of Sale (PoS) systems; Traffic management systems; Supercomputers.
 
 Unlike Windows, Linux is open-source, allowing developers to create specialized distributions for different purposes.
 
@@ -56,11 +38,7 @@ The room introduced the concept of Linux distributions (distros).
 
 Examples include:
 
-- Ubuntu
-- Debian
-- Kali Linux
-- CentOS
-- Fedora
+Ubuntu; Debian; Kali Linux; CentOS; Fedora.
 
 For this room, Ubuntu was used as the learning environment.
 
@@ -88,9 +66,7 @@ echo "Hello World"
 
 Used for:
 
-- Displaying messages
-- Creating files with redirected output
-- Testing shell commands
+Displaying messages; Creating files with redirected output; Testing shell commands.
 
 ---
 
@@ -174,11 +150,7 @@ cat note.txt
 
 This command is frequently used during penetration testing to inspect:
 
-- Configuration files
-- Password files
-- Log files
-- Flags
-- Notes
+Configuration files; Password files; Log files; Flags; Notes.
 
 ---
 
@@ -244,10 +216,7 @@ grep -R "PRETTY_NAME" /etc/
 
 Recursive searching becomes extremely useful during:
 
-- Log analysis
-- Threat hunting
-- Incident response
-- Configuration auditing
+Log analysis; Threat hunting; Incident response; Configuration auditing.
 
 ---
 
@@ -319,15 +288,7 @@ Unlike `>`, this operator preserves existing file contents.
 
 Throughout the room I successfully completed practical tasks that involved:
 
-- Identifying the current logged-in user.
-- Navigating between directories.
-- Listing directory contents.
-- Reading files using `cat`.
-- Locating files using `find`.
-- Searching logs using `grep`.
-- Performing recursive searches.
-- Using shell operators.
-- Creating and modifying files through output redirection.
+Identifying the current logged-in user.; Navigating between directories.; Listing directory contents.; Reading files using `cat`.; Locating files using `find`.; Searching logs using `grep`.; Performing recursive searches.; Using shell operators.; Creating and modifying files through output redirection.
 
 ---
 
@@ -360,15 +321,7 @@ grep -R
 
 # Key Skills Gained
 
-- Linux command-line navigation
-- File system exploration
-- File content inspection
-- Searching for files
-- Searching inside files
-- Recursive searching
-- Shell command chaining
-- Output redirection
-- Command-line efficiency
+Linux command-line navigation; File system exploration; File content inspection; Searching for files; Searching inside files; Recursive searching; Shell command chaining; Output redirection; Command-line efficiency.
 
 ---
 
@@ -392,14 +345,12 @@ Since Linux forms the backbone of penetration testing, digital forensics, cloud 
 
 # Room Information
 
-| Category | Information |
-|----------|-------------|
-| Platform | TryHackMe |
-| Room | Linux Fundamentals Part 1 |
-| Learning Path | Cyber Security 101 |
-| Difficulty | Beginner |
-| Operating System | Ubuntu Linux |
-| Focus | Linux CLI Fundamentals |
+**Category:** Platform; **Information:** TryHackMe.
+**Category:** Room; **Information:** Linux Fundamentals Part 1.
+**Category:** Learning Path; **Information:** Cyber Security 101.
+**Category:** Difficulty; **Information:** Beginner.
+**Category:** Operating System; **Information:** Ubuntu Linux.
+**Category:** Focus; **Information:** Linux CLI Fundamentals.
 
 ---
 
@@ -409,4 +360,4 @@ Since Linux forms the backbone of penetration testing, digital forensics, cloud 
 
 Cybersecurity Student | Digital Forensics Student | TryHackMe Learner
 
-> *"Mastering Linux begins with mastering the terminal—every command learned today becomes a building block for tomorrow's cybersecurity challenges."*
+> *"Mastering Linux begins with mastering the terminal, every command learned today becomes a building block for tomorrow's cybersecurity challenges."*
