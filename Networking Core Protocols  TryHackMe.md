@@ -8,20 +8,13 @@ The goal was not simply to memorize protocol names and port numbers, but to unde
 
 The protocols covered in this room were:
 
-- DNS — Domain Name System
-- WHOIS
-- HTTP — Hypertext Transfer Protocol
-- HTTPS — Hypertext Transfer Protocol Secure
-- FTP — File Transfer Protocol
-- SMTP — Simple Mail Transfer Protocol
-- POP3 — Post Office Protocol version 3
-- IMAP — Internet Message Access Protocol
+DNS — Domain Name System; WHOIS; HTTP — Hypertext Transfer Protocol; HTTPS — Hypertext Transfer Protocol Secure; FTP — File Transfer Protocol; SMTP — Simple Mail Transfer Protocol; POP3 — Post Office Protocol version 3; IMAP — Internet Message Access Protocol.
 
 A major takeaway from this room is that applications such as browsers and email clients are interfaces that communicate with servers using underlying network protocols.
 
 ---
 
-# Task 1 — Introduction
+# Task 1, Introduction
 
 This room is part of the TryHackMe networking learning path:
 
@@ -37,17 +30,13 @@ Networking Secure Protocols
 
 The room assumes knowledge of:
 
-- The OSI model
-- The TCP/IP model
-- Ethernet
-- IP addressing
-- Basic networking concepts
+The OSI model; The TCP/IP model; Ethernet; IP addressing; Basic networking concepts.
 
 The practical exercises were performed using the TryHackMe AttackBox and provided lab machines.
 
 ---
 
-# Task 2 — DNS: Remembering Addresses
+# Task 2, DNS: Remembering Addresses
 
 ## What is DNS?
 
@@ -181,7 +170,7 @@ MX
 
 ---
 
-# Task 3 — WHOIS: Who Owns a Domain?
+# Task 3, WHOIS: Who Owns a Domain?
 
 ## What is WHOIS?
 
@@ -195,14 +184,7 @@ It is **not an acronym**.
 
 A WHOIS lookup can provide information such as:
 
-- Domain name
-- Registrar
-- Creation date
-- Updated date
-- Expiration date
-- Registrant information
-- Registrar contact information
-- Nameservers
+Domain name; Registrar; Creation date; Updated date; Expiration date; Registrant information; Registrar contact information; Nameservers.
 
 The command-line tool can be used with:
 
@@ -226,7 +208,7 @@ Privacy protection can hide some registrant information.
 
 ---
 
-# Task 4 — HTTP(S): Accessing the Web
+# Task 4, HTTP(S): Accessing the Web
 
 ## HTTP
 
@@ -282,9 +264,7 @@ Used to submit data to a server.
 
 Examples include:
 
-- Submitting a form
-- Sending application data
-- Uploading information
+Submitting a form; Sending application data; Uploading information.
 
 ### PUT
 
@@ -356,7 +336,7 @@ This is one of the most important concepts I learned from this room.
 
 ---
 
-# Task 5 — FTP: Transferring Files
+# Task 5, FTP: Transferring Files
 
 ## What is FTP?
 
@@ -376,13 +356,11 @@ FTP uses a control connection and separate data connections for transferring inf
 
 ## Common FTP Commands
 
-| Command | Purpose |
-|---|---|
-| `USER` | Provides username |
-| `PASS` | Provides password |
-| `LIST` | Lists files |
-| `RETR` | Downloads a file |
-| `STOR` | Uploads a file |
+**Command:** `USER`; **Purpose:** Provides username.
+**Command:** `PASS`; **Purpose:** Provides password.
+**Command:** `LIST`; **Purpose:** Lists files.
+**Command:** `RETR`; **Purpose:** Downloads a file.
+**Command:** `STOR`; **Purpose:** Uploads a file.
 
 For example:
 
@@ -421,7 +399,7 @@ The protocol commands are also visible when examining the traffic with tools suc
 
 ---
 
-# Task 6 — SMTP: Sending Email
+# Task 6, SMTP: Sending Email
 
 ## What is SMTP?
 
@@ -523,7 +501,7 @@ QUIT
 
 ---
 
-# Task 7 — POP3: Receiving Email
+# Task 7, POP3: Receiving Email
 
 ## What is POP3?
 
@@ -548,15 +526,13 @@ POP3 → retrieves email
 
 ## Important POP3 Commands
 
-| Command | Purpose |
-|---|---|
-| `USER` | Identifies the user |
-| `PASS` | Provides password |
-| `STAT` | Shows number and total size of messages |
-| `LIST` | Lists messages and sizes |
-| `RETR` | Retrieves a message |
-| `DELE` | Marks a message for deletion |
-| `QUIT` | Ends the session |
+**Command:** `USER`; **Purpose:** Identifies the user.
+**Command:** `PASS`; **Purpose:** Provides password.
+**Command:** `STAT`; **Purpose:** Shows number and total size of messages.
+**Command:** `LIST`; **Purpose:** Lists messages and sizes.
+**Command:** `RETR`; **Purpose:** Retrieves a message.
+**Command:** `DELE`; **Purpose:** Marks a message for deletion.
+**Command:** `QUIT`; **Purpose:** Ends the session.
 
 Example:
 
@@ -599,7 +575,7 @@ Mail server
 
 ---
 
-# Task 8 — IMAP: Synchronising Email
+# Task 8, IMAP: Synchronising Email
 
 ## What is IMAP?
 
@@ -764,16 +740,14 @@ Modern email services may use additional security mechanisms such as TLS and mod
 
 # Protocol and Port Cheat Sheet
 
-| Protocol | Full Name | Purpose | Default Port |
-|---|---|---|---:|
-| **DNS** | Domain Name System | Domain → IP resolution | **53** |
-| **HTTP** | Hypertext Transfer Protocol | Web communication | **80** |
-| **HTTPS** | Hypertext Transfer Protocol Secure | Secure web communication | **443** |
-| **FTP** | File Transfer Protocol | File transfer | **21** |
-| **SMTP** | Simple Mail Transfer Protocol | Sending email | **25** |
-| **POP3** | Post Office Protocol version 3 | Retrieving email | **110** |
-| **IMAP** | Internet Message Access Protocol | Email synchronization | **143** |
-| **TELNET** | Telecommunication Network | Remote terminal access | **23** |
+**Protocol:** **DNS**; **Full Name:** Domain Name System; **Purpose:** Domain → IP resolution; **Default Port:** **53**.
+**Protocol:** **HTTP**; **Full Name:** Hypertext Transfer Protocol; **Purpose:** Web communication; **Default Port:** **80**.
+**Protocol:** **HTTPS**; **Full Name:** Hypertext Transfer Protocol Secure; **Purpose:** Secure web communication; **Default Port:** **443**.
+**Protocol:** **FTP**; **Full Name:** File Transfer Protocol; **Purpose:** File transfer; **Default Port:** **21**.
+**Protocol:** **SMTP**; **Full Name:** Simple Mail Transfer Protocol; **Purpose:** Sending email; **Default Port:** **25**.
+**Protocol:** **POP3**; **Full Name:** Post Office Protocol version 3; **Purpose:** Retrieving email; **Default Port:** **110**.
+**Protocol:** **IMAP**; **Full Name:** Internet Message Access Protocol; **Purpose:** Email synchronization; **Default Port:** **143**.
+**Protocol:** **TELNET**; **Full Name:** Telecommunication Network; **Purpose:** Remote terminal access; **Default Port:** **23**.
 
 ---
 
@@ -970,12 +944,7 @@ Understanding these protocols is important in cybersecurity because network traf
 
 For example, when analyzing traffic with Wireshark, an analyst can identify:
 
-- DNS queries
-- HTTP requests
-- FTP commands
-- SMTP conversations
-- POP3 authentication
-- IMAP commands
+DNS queries; HTTP requests; FTP commands; SMTP conversations; POP3 authentication; IMAP commands.
 
 Unencrypted protocols can potentially expose sensitive information.
 
@@ -1035,15 +1004,5 @@ This knowledge provides a foundation for understanding network traffic, troubles
 
 **Main areas covered:**
 
-- DNS
-- WHOIS
-- HTTP/HTTPS
-- FTP
-- SMTP
-- POP3
-- IMAP
-- TCP ports
-- Client/server communication
-- Email protocols
-- Network protocol analysis
-- Manual protocol interaction
+DNS; WHOIS; HTTP/HTTPS; FTP; SMTP; POP3; IMAP; TCP ports; Client/server communication; Email protocols; Network protocol analysis; Manual protocol interaction.
+
