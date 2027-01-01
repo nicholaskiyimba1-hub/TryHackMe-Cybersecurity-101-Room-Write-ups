@@ -20,13 +20,7 @@ This task covered the Windows Desktop, which is the graphical interface that app
 
 I went through the main components that make up the desktop environment:
 
-- **The Desktop** – where shortcuts to programs, folders, and files are placed for quick access. Right-clicking the desktop brings up a menu to change icon size, arrangement, and to create new items. Display and personalization settings (like screen resolution and wallpaper) can also be changed from here.
-- **The Start Menu** – opened by clicking the Windows logo. It is split into sections: account shortcuts (like locking the screen or signing out), a list of recently added and all installed apps in alphabetical order, and tiles for pinned apps and programs on the right side.
-- **The Search Box (Cortana)** – used to search for apps, files, and settings.
-- **Task View** – shows open windows and virtual desktops.
-- **The Taskbar** – shows any open apps, folders, or files, and provides a preview thumbnail when hovering over an icon. Right-clicking the taskbar lets me enable or disable different taskbar components.
-- **Toolbars** – additional shortcuts that can be enabled on the taskbar.
-- **The Notification Area** – usually at the bottom right, showing the date, time, and icons like volume and network status. Icons here can be added or removed through taskbar settings.
+**The Desktop** – where shortcuts to programs, folders, and files are placed for quick access. Right-clicking the desktop brings up a menu to change icon size, arrangement, and to create new items. Display and personalization settings (like screen resolution and wallpaper) can also be changed from here.; **The Start Menu** – opened by clicking the Windows logo. It is split into sections: account shortcuts (like locking the screen or signing out), a list of recently added and all installed apps in alphabetical order, and tiles for pinned apps and programs on the right side.; **The Search Box (Cortana)** – used to search for apps, files, and settings.; **Task View** – shows open windows and virtual desktops.; **The Taskbar** – shows any open apps, folders, or files, and provides a preview thumbnail when hovering over an icon. Right-clicking the taskbar lets me enable or disable different taskbar components.; **Toolbars** – additional shortcuts that can be enabled on the taskbar.; **The Notification Area** – usually at the bottom right, showing the date, time, and icons like volume and network status. Icons here can be added or removed through taskbar settings.
 
 ## Task 3: Introduction to Windows (Lab Setup)
 
@@ -38,10 +32,7 @@ This task introduced NTFS (New Technology File System), which is the file system
 
 NTFS is a journaling file system, meaning it can repair files and folders automatically after a failure using information stored in a log. This is something FAT is not able to do. NTFS also improved on older file systems by:
 
-- Supporting files larger than 4GB
-- Allowing specific permissions to be set on folders and files
-- Supporting folder and file compression
-- Supporting encryption (Encrypting File System)
+Supporting files larger than 4GB; Allowing specific permissions to be set on folders and files; Supporting folder and file compression; Supporting encryption (Encrypting File System).
 
 NTFS permissions include Full control, Modify, Read & Execute, List folder contents, Read, and Write. To view these permissions, I right-click a file or folder, go to Properties, then the Security tab, and select a user or group to see their assigned permissions.
 
@@ -57,8 +48,7 @@ Inside the Windows folder is the System32 folder, which holds files that are cri
 
 This task covered the two main types of local Windows accounts:
 
-- **Administrator** – can make system-level changes such as adding or removing users, modifying groups, and changing system settings.
-- **Standard User** – can only make changes within their own files and folders, and cannot perform system-level changes like installing programs.
+**Administrator** – can make system-level changes such as adding or removing users, modifying groups, and changing system settings.; **Standard User** – can only make changes within their own files and folders, and cannot perform system-level changes like installing programs.
 
 I checked the existing accounts on the system through Start Menu search for "Other User", which opens Settings > Other users. Since I was logged in as an administrator, I had the option to add someone else to the PC, an option a standard user would not see.
 
@@ -92,14 +82,7 @@ I opened it by right-clicking the taskbar, and by default it opens in a simple v
 
 By the end of this room, I had a much better general understanding of:
 
-- The history and evolution of Windows editions
-- The layout and components of the Windows desktop
-- How NTFS works and what makes it different from older file systems
-- The purpose of the Windows and System32 folders
-- The difference between administrator and standard user accounts, and how user profiles and groups work
-- How User Account Control protects the system from unauthorized changes
-- Where to go for basic and advanced system settings
-- How to use Task Manager to monitor running processes and performance
+The history and evolution of Windows editions; The layout and components of the Windows desktop; How NTFS works and what makes it different from older file systems; The purpose of the Windows and System32 folders; The difference between administrator and standard user accounts, and how user profiles and groups work; How User Account Control protects the system from unauthorized changes; Where to go for basic and advanced system settings; How to use Task Manager to monitor running processes and performance.
 
 This room was a good foundation for understanding how a Windows system is put together, which I know will be useful as I move into more security-focused Windows rooms. I completed this room myself as part of my personal TryHackMe learning path.
 
