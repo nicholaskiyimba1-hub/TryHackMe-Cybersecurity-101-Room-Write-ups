@@ -8,7 +8,7 @@ This room focuses on `cmd.exe`, the default command-line interpreter in Windows,
 
 A CLI has real advantages over a GUI once you're past the learning curve: it's faster for repetitive tasks (no need to click through menus every time), uses fewer system resources, is much easier to automate through scripts and batch files, and is well suited for remotely managing systems like servers, routers, or IoT devices, especially over slower connections. This matters in cybersecurity specifically because a huge amount of real-world work, whether administering systems or investigating a compromised one, happens over a command-line connection rather than a full desktop session, so being comfortable with `cmd.exe` is a baseline skill.
 
-## Task 1 — Introduction
+## Task 1, Introduction
 
 ### Explanation
 
@@ -26,11 +26,11 @@ Since this was the first connection to this target, I was prompted to trust the 
 
 **Answer:** `cmd.exe` (Command Prompt).
 
-## Task 2 — Basic System Information
+## Task 2, Basic System Information
 
 ### Explanation
 
-Commands can only be run from within the Windows **Path** — the set of directories Windows searches through to find the executable for a command I type. I can check the current path with:
+Commands can only be run from within the Windows **Path**, the set of directories Windows searches through to find the executable for a command I type. I can check the current path with:
 
 ```text
 set
@@ -56,20 +56,19 @@ systeminfo
 
 I also picked up two general tips here:
 
-- Any command's output can be piped through `more` if it's too long to fit on one screen, e.g. `driverquery | more`, which pages the output and lets me scroll through it with the space bar, or exit early with `Ctrl + C`.
-- `help` shows help information for a specific command, and `cls` clears the screen.
+Any command's output can be piped through `more` if it's too long to fit on one screen, e.g. `driverquery | more`, which pages the output and lets me scroll through it with the space bar, or exit early with `Ctrl + C`.; `help` shows help information for a specific command, and `cls` clears the screen.
 
 ### Questions
 
 **Question:** What is the OS version of the Windows VM?
 
-**Answer:** *This is specific to your deployed VM's `ver` output — I don't have that recorded. Let me know the version string shown and I'll add it here.*
+**Answer:** *This is specific to your deployed VM's `ver` output, I don't have that recorded. Let me know the version string shown and I'll add it here.*
 
 **Question:** What is the hostname of the Windows VM?
 
-**Answer:** *This is specific to your deployed VM's `systeminfo`/`Host Name` output — I don't have that recorded. Let me know the hostname and I'll add it here.*
+**Answer:** *This is specific to your deployed VM's `systeminfo`/`Host Name` output, I don't have that recorded. Let me know the hostname and I'll add it here.*
 
-## Task 3 — Network Troubleshooting
+## Task 3, Network Troubleshooting
 
 ### Explanation
 
@@ -85,7 +84,7 @@ ipconfig
 ipconfig /all
 ```
 
-**Explanation:** Extends the basic output with more detail — DNS servers, whether DHCP is enabled, the DHCP lease start/expiry times, and the adapter's physical (MAC) address.
+**Explanation:** Extends the basic output with more detail, DNS servers, whether DHCP is enabled, the DHCP lease start/expiry times, and the adapter's physical (MAC) address.
 
 ```text
 ping target_name
@@ -103,7 +102,7 @@ tracert target_name
 nslookup example.com
 ```
 
-**Explanation:** Looks up the IP address(es) associated with a domain name, using the system's default DNS server. Providing a second argument, e.g. `nslookup example.com 1.1.1.1`, forces the lookup to use a specific DNS server instead (in this case, Cloudflare's `1.1.1.1`) — useful for comparing whether different DNS servers are returning different results, which can indicate DNS poisoning or misconfiguration.
+**Explanation:** Looks up the IP address(es) associated with a domain name, using the system's default DNS server. Providing a second argument, e.g. `nslookup example.com 1.1.1.1`, forces the lookup to use a specific DNS server instead (in this case, Cloudflare's `1.1.1.1`), useful for comparing whether different DNS servers are returning different results, which can indicate DNS poisoning or misconfiguration.
 
 ```text
 netstat
@@ -113,10 +112,7 @@ netstat
 
 I then looked at some useful `netstat` options (found via `netstat -h` for the full help page):
 
-- `-a` — shows all connections and listening ports, not just established ones
-- `-b` — shows the executable/program responsible for each listening port or connection
-- `-o` — shows the process ID (PID) associated with each connection
-- `-n` — displays addresses and ports numerically rather than resolving names
+`-a` — shows all connections and listening ports, not just established ones; `-b` — shows the executable/program responsible for each listening port or connection; `-o` — shows the process ID (PID) associated with each connection; `-n` — displays addresses and ports numerically rather than resolving names.
 
 Combined as `netstat -abon`, this gives a very complete picture: for example, being able to see that `sshd.exe` is the process listening on port 22, along with its PID. From a security standpoint, this combination is genuinely useful for spotting unexpected listening ports or unfamiliar processes accepting connections on a machine.
 
@@ -124,7 +120,7 @@ Combined as `netstat -abon`, this gives a very complete picture: for example, be
 
 **Question:** Which command can we use to look up the server's physical address (MAC address)?
 
-**Answer:** `ipconfig /all` — it lists the Physical Address (MAC address) for each network adapter.
+**Answer:** `ipconfig /all`, it lists the Physical Address (MAC address) for each network adapter.
 
 **Question:** What is the name of the service listening on port 135?
 
@@ -132,9 +128,9 @@ Combined as `netstat -abon`, this gives a very complete picture: for example, be
 
 **Question:** What is the name of the service listening on port 3389?
 
-**Answer:** *Port 3389 is the standard RDP port, so this is most likely a Remote Desktop related service — but the exact process/service name depends on your VM's actual `netstat -abon` output, which I don't have recorded. Let me know what it shows for port 3389 and I'll confirm this.*
+**Answer:** *Port 3389 is the standard RDP port, so this is most likely a Remote Desktop related service, but the exact process/service name depends on your VM's actual `netstat -abon` output, which I don't have recorded. Let me know what it shows for port 3389 and I'll confirm this.*
 
-## Task 4 — File and Disk Management
+## Task 4, File and Disk Management
 
 ### Explanation
 
@@ -146,7 +142,7 @@ This task covered navigating directories and managing files entirely from the co
 cd
 ```
 
-**Explanation:** With no parameters, shows the current drive and directory — essentially "where am I?".
+**Explanation:** With no parameters, shows the current drive and directory, essentially "where am I?".
 
 ```text
 dir
@@ -154,8 +150,7 @@ dir
 
 **Explanation:** Lists the contents (files and subdirectories) of the current directory, along with file sizes, dates, and free disk space. Two useful options:
 
-- `dir /a` — includes hidden and system files, which are excluded by default
-- `dir /s` — lists files in the current directory and every subdirectory beneath it
+`dir /a` — includes hidden and system files, which are excluded by default; `dir /s` — lists files in the current directory and every subdirectory beneath it.
 
 ```text
 tree
@@ -193,7 +188,7 @@ type filename
 more filename
 ```
 
-**Explanation:** Displays a text file one page at a time rather than dumping everything at once, better suited to long files — Space moves forward a page, Enter moves forward a line.
+**Explanation:** Displays a text file one page at a time rather than dumping everything at once, better suited to long files, Space moves forward a page, Enter moves forward a line.
 
 ```text
 copy source destination
@@ -223,9 +218,9 @@ I also learned that the wildcard character `*` can be used to match multiple fil
 
 **Question:** What are the file's contents in `C:\Treasure\Hunt`?
 
-**Answer:** *This depends on the actual file(s) present in that directory on your deployed VM, which I don't have — this would need to be read directly with `type` or `more` on your machine. Let me know the contents and I'll add them here.*
+**Answer:** *This depends on the actual file(s) present in that directory on your deployed VM, which I don't have, this would need to be read directly with `type` or `more` on your machine. Let me know the contents and I'll add them here.*
 
-## Task 5 — Task and Process Management
+## Task 5, Task and Process Management
 
 ### Explanation
 
@@ -235,7 +230,7 @@ This task covered achieving the same kind of process-management functionality Ta
 tasklist
 ```
 
-**Explanation:** Lists every running process, along with its Image Name, PID, Session Name, Session number, and memory usage — essentially the Processes tab of Task Manager, in text form.
+**Explanation:** Lists every running process, along with its Image Name, PID, Session Name, Session number, and memory usage, essentially the Processes tab of Task Manager, in text form.
 
 Since this output can be very long, filtering is useful. The full set of available filters can be checked with `tasklist /?`. To filter for a specific process by name:
 
@@ -243,7 +238,7 @@ Since this output can be very long, filtering is useful. The full set of availab
 tasklist /FI "imagename eq sshd.exe"
 ```
 
-**Explanation:** `/FI` applies a filter to the output — in this case, restricting results to only processes where the image name equals `sshd.exe`. This is much faster than scrolling through the full list looking for a specific process, especially on a busy system.
+**Explanation:** `/FI` applies a filter to the output, in this case, restricting results to only processes where the image name equals `sshd.exe`. This is much faster than scrolling through the full list looking for a specific process, especially on a busy system.
 
 Once I have a specific PID (from `tasklist`), I can terminate that process directly:
 
@@ -263,15 +258,13 @@ taskkill /PID target_pid
 
 **Answer:** `taskkill /PID 1516`
 
-## Task 6 — Conclusion
+## Task 6, Conclusion
 
 ### Explanation
 
 The room wrapped up by mentioning a few additional commands that exist but weren't covered in depth, since they were considered outside the scope of a beginner-focused room:
 
-- `chkdsk` — checks the file system and disk volumes for errors and bad sectors
-- `driverquery` — lists installed device drivers
-- `sfc /scannow` — scans system files for corruption and attempts to repair them
+`chkdsk` — checks the file system and disk volumes for errors and bad sectors; `driverquery` — lists installed device drivers; `sfc /scannow` — scans system files for corruption and attempts to repair them.
 
 The room reinforced two important habits: appending `/?` to most commands shows a help page for that command, and `more` is useful both for reading text files directly (`more file.txt`) and for paging through long command output (`some_command | more`).
 
@@ -287,12 +280,7 @@ The room reinforced two important habits: appending `/?` to most commands shows 
 
 ## Key Takeaways
 
-- Learned why the command line is often faster and more resource-efficient than a GUI, and why it's the standard way to manage remote systems.
-- Learned how to pull basic and detailed system information (`ver`, `systeminfo`) and check the command search path (`set`).
-- Practiced core network troubleshooting commands: `ipconfig`/`ipconfig /all`, `ping`, `tracert`, `nslookup`, and `netstat` (including useful flag combinations like `-abon` for tying a listening port back to its owning process).
-- Learned the full set of file and directory management commands (`cd`, `dir`, `tree`, `mkdir`, `rmdir`, `type`, `more`, `copy`, `move`, `del`/`erase`) and how to use wildcards to act on multiple files at once.
-- Learned how to list, filter, and terminate running processes directly from the command line using `tasklist` and `taskkill`.
-- Understood that `/?` and `more` are two habits worth carrying into any new or unfamiliar command.
+Learned why the command line is often faster and more resource-efficient than a GUI, and why it's the standard way to manage remote systems.; Learned how to pull basic and detailed system information (`ver`, `systeminfo`) and check the command search path (`set`).; Practiced core network troubleshooting commands: `ipconfig`/`ipconfig /all`, `ping`, `tracert`, `nslookup`, and `netstat` (including useful flag combinations like `-abon` for tying a listening port back to its owning process).; Learned the full set of file and directory management commands (`cd`, `dir`, `tree`, `mkdir`, `rmdir`, `type`, `more`, `copy`, `move`, `del`/`erase`) and how to use wildcards to act on multiple files at once.; Learned how to list, filter, and terminate running processes directly from the command line using `tasklist` and `taskkill`.; Understood that `/?` and `more` are two habits worth carrying into any new or unfamiliar command.
 
 ## Conclusion
 
