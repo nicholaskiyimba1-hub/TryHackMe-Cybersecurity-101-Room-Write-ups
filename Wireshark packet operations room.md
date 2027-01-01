@@ -140,7 +140,7 @@ tcp.port == 80
 **Logical operators:**
 
 **English:** and; **C-like:** &&; **Description:** Logical AND.
-**English:** or; **C-like:** \; **Description:** \.
+**English:** or; **C-like:** `||`; **Description:** Logical OR.
 **English:** not; **C-like:** !; **Description:** Logical NOT.
 
 The `!=` operator is valid in Wireshark display filters. However, fields can occur more than once in a packet, and `field != value` may match if at least one occurrence differs. When the intention is to exclude every packet containing a particular value, a negated equality expression such as `!(ip.addr == 10.10.10.111)` is often clearer. Choose the expression according to the intended logic rather than treating `!=` as deprecated.
@@ -238,12 +238,12 @@ http.server contains "Apache"
 **`matches`**, a case-*in*sensitive operator that searches using a regular expression:
 
 ```text
-http.host matches "\.(php|html)"
+http.request.uri matches "\.(php|html)"
 ```
 
 **Explanation:** Filters HTTP requests whose request URI matches either `.php` or `.html`. The request URI contains the path and may also contain a query string, so this is the appropriate field for matching resource paths such as `/download.html`, `/categories.php`, and `/showimage.php?file=./pictures/1.jpg&size=160`.
 
-![The `http.host matches "\.(php|html)"` filter applied, returning 20 matching HTTP GET requests including /download.html, /categories.php, and several /showimage.php requests.](images/wireshark-matches-operator.png)
+![The `http.request.uri matches "\.(php|html)"` filter applied, returning 20 matching HTTP GET requests including /download.html, /categories.php, and several /showimage.php requests.](images/wireshark-matches-operator.png)
 
 **`in`**, a set-membership operator, checking whether a field's value falls within a defined set:
 
