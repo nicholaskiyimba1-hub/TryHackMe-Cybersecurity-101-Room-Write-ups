@@ -32,7 +32,7 @@ nmap -sn 192.168.66.0/24
 
 **Scanning a "local" network** (one I'm directly connected to via Ethernet/WiFi): Nmap can send ARP requests directly, and any device that replies gets marked "Host is up." Because this happens at the link layer, Nmap can also report each device's MAC address, and often the vendor associated with it (e.g. "Espressif", "Tuya Smart"), genuinely useful for guessing what kind of device is actually out there (a smart plug vs. a laptop, for instance).
 
-**Scanning a "remote" network** (one separated from me by at least one router) works differently, since ARP doesn't function across routers. Instead, Nmap sends a *combination* of probes to determine liveness: ICMP echo requests, ICMP timestamp requests, a TCP SYN packet to port 443, and a TCP ACK packet to port 80. If a host responds to *any* of these, it's marked as up. A host that doesn't respond to any of them (including no response to the SYN/ACK probes) is marked down, and any intermediate router that can't reach the destination sends back an ICMP "destination unreachable" message, which is itself a useful signal when analysing the traffic in Wireshark.
+**Scanning a remote network** (one separated from me by at least one router) works differently because ARP does not operate across routers. For a typical privileged IPv4 host-discovery scan, Nmap may use a combination of probes including ICMP echo requests, ICMP timestamp requests, a TCP SYN probe to port 443, and a TCP ACK probe to port 80. If a target responds to an applicable probe, Nmap marks it as up. If no probe receives a response, Nmap may mark the host as down, but that does not prove the host is actually offline because filtering or packet loss may hide its responses. An intermediate router may return an ICMP destination-unreachable message when it cannot forward traffic, although routers are not guaranteed to send such a response.
 
 ![Wireshark capture of an Nmap -sn ping scan against a remote (routed) network, showing ICMP echo request/reply to 192.168.11.1, unanswered ICMP timestamp and TCP SYN/ACK probes to 192.168.11.2, and a run of "Destination unreachable (Host unreachable)" ICMP replies from the router at 192.168.11.151.](nmap-images/nmap-pingscan-remote-wireshark.png)
 
@@ -40,7 +40,7 @@ nmap -sn 192.168.66.0/24
 nmap -sL 192.168.0.1/24
 ```
 
-**Explanation:** `-sL` is a **list scan**, it only lists the targets that *would* be scanned, without actually sending any packets. Useful for double-checking the target range is correct before committing to a real scan.
+**Explanation:** `-sL` is a **list scan**. It lists the targets that would be scanned without sending host-discovery or port-scan probes to those targets. Name resolution may still generate DNS traffic unless name resolution is disabled. This is useful for checking that the target range is correct before running an active scan.
 
 The `-sn` ping scan tells me who's alive, but nothing about what services they're running, for that, a "noisier" type of scan is needed, covered in the next task.
 
@@ -64,7 +64,7 @@ nmap -sT 192.168.124.211
 
 ![Wireshark capture of an Nmap TCP connect scan (-sT): (1) a full three-way handshake (SYN, SYN-ACK, ACK) against open port 22, immediately torn down by Nmap with a RST-ACK; (2) a single SYN to closed port 23, answered directly with a RST-ACK from the target.](nmap-images/nmap-connect-scan-wireshark.png)
 
-**SYN Scan / Stealth Scan (`-sS`)**, only performs the *first* step of the handshake: sending a SYN packet. If the port is open, the target replies with SYN-ACK, but Nmap responds with a RST instead of completing the handshake, meaning no full TCP connection is ever actually established. Since far fewer applications/logs will register a completed connection, this is considered comparatively "stealthy." A closed port behaves the same as in the connect scan (a RST-ACK straight back).
+**SYN Scan / Stealth Scan (`-sS`)**, only performs the *first* step of the handshake: sending a SYN packet. If the port is open, the target replies with SYN-ACK, but Nmap responds with a RST instead of completing the handshake, meaning no full TCP connection is ever actually established. Because Nmap does not complete the TCP handshake, the scan does not establish a normal application connection. It is sometimes called a "stealth scan," but it is not invisible: firewalls, IDS/IPS products, and packet monitoring can still detect and log the probes. A closed port behaves the same as in the connect scan (a RST-ACK straight back).
 
 ```bash
 nmap -sS 192.168.124.211
@@ -122,7 +122,7 @@ nmap -sS -sV 192.168.124.211
 nmap -A 192.168.124.211
 ```
 
-**Explanation:** `-A` is a convenience option that bundles together OS detection, version detection, traceroute, and more, a single flag instead of combining `-O` and `-sV` (and others) manually.
+**Explanation:** `-A` enables several advanced detection features, including OS detection, service and version detection, default script scanning, and traceroute. It is broader than combining only `-O` and `-sV`.
 
 ```bash
 nmap -Pn 192.168.124.211
@@ -153,7 +153,7 @@ nmap -T<0-5> MACHINE_IP
 
 **Explanation:** Nmap offers six named timing templates, selectable by number or name: **paranoid (0)**, **sneaky (1)**, **polite (2)**, **normal (3)**, **aggressive (4)**, **insane (5)**. Lower numbers wait much longer between probes (harder to detect, much slower); higher numbers fire probes with minimal delay (fast, but noisier and easier to detect).
 
-Scanning the same 100 common ports (`-sS -F`) at different timings produced dramatically different durations in the room's lab: T0 took **9.8 hours**, T1 took **27.53 minutes**, T2 took **40.56 seconds**, and T3/T4 completed in a fraction of a second. This really drives home just how much timing controls the noise-vs-speed trade-off.
+In the room's lab, scanning the same 100 common ports (`-sS -F`) produced dramatically different durations at different timing templates. The recorded results were 9.8 hours for T0, 27.53 minutes for T1, 40.56 seconds for T2, and a fraction of a second for T3 and T4. These are observations from that lab run, not guaranteed durations. Actual scan times depend on the target, network conditions, and Nmap's timing behaviour.
 
 ![Wireshark capture of an Nmap scan using -T0 (paranoid) timing, the Time column shows roughly 300-second (5-minute) gaps between successive probe packets to the target.](nmap-images/nmap-timing-t0-wireshark.png)
 
@@ -250,7 +250,7 @@ The room pointed out that Nmap is a genuinely large tool, and four entire rooms 
 
 ## Key Takeaways
 
-Learned how Nmap discovers live hosts differently depending on whether the target is on the same local network (ARP requests) or a remote/routed network (a mix of ICMP and TCP probes).; Learned the practical difference between a TCP connect scan (`-sT`, completes the handshake) and a SYN/stealth scan (`-sS`, only sends the initial SYN), and why the latter generates less connection-level logging.; Learned how UDP scanning (`-sU`) works differently from TCP, relying on ICMP "port unreachable" replies to infer closed ports.; Learned how to layer on OS detection (`-O`), version detection (`-sV`), and the all-in-one `-A` flag to extract far more detail than a bare port scan provides.; Learned how Nmap's six timing templates (`-T0`–`-T5`) trade off speed against stealth, and saw the dramatic real-world time difference this makes (9.8 hours down to a fraction of a second across the same 100-port scan).; Learned how to control real-time scan feedback with verbosity (`-v`) and debugging (`-d`) levels, and how to save results in normal, XML, and grep-able formats simultaneously with `-oA`.; Understood why Nmap needs root/sudo privileges for its full capability set, and what specifically changes (SYN scan vs. connect scan) when run as a regular user.
+Learned how Nmap discovers live hosts differently depending on whether the target is on the same local network, where ARP discovery may be used, or a remote/routed network, where IP-level probes may be used.; Learned the practical difference between a TCP connect scan (`-sT`, completes the handshake) and a SYN/stealth scan (`-sS`, only sends the initial SYN), and why the latter generates less connection-level logging.; Learned how UDP scanning (`-sU`) works differently from TCP, relying on ICMP "port unreachable" replies to infer closed ports.; Learned how to layer on OS detection (`-O`), version detection (`-sV`), and the all-in-one `-A` flag to extract far more detail than a bare port scan provides.; Learned how Nmap's six timing templates (`-T0`–`-T5`) trade off speed against stealth, and saw the dramatic real-world time difference this makes (9.8 hours down to a fraction of a second across the same 100-port scan).; Learned how to control real-time scan feedback with verbosity (`-v`) and debugging (`-d`) levels, and how to save results in normal, XML, and grep-able formats simultaneously with `-oA`.; Understood why Nmap needs root/sudo privileges for its full capability set, and what specifically changes (SYN scan vs. connect scan) when run as a regular user.
 
 ## Conclusion
 
