@@ -8,7 +8,7 @@ The goal was not simply to memorize protocol names and port numbers, but to unde
 
 The protocols covered in this room were:
 
-DNS — Domain Name System; WHOIS; HTTP — Hypertext Transfer Protocol; HTTPS — Hypertext Transfer Protocol Secure; FTP — File Transfer Protocol; SMTP — Simple Mail Transfer Protocol; POP3 — Post Office Protocol version 3; IMAP — Internet Message Access Protocol.
+DNS, Domain Name System; WHOIS; HTTP, Hypertext Transfer Protocol; HTTPS, Hypertext Transfer Protocol Secure; FTP, File Transfer Protocol; SMTP, Simple Mail Transfer Protocol; POP3, Post Office Protocol version 3; IMAP, Internet Message Access Protocol.
 
 A major takeaway from this room is that applications such as browsers and email clients are interfaces that communicate with servers using underlying network protocols.
 
