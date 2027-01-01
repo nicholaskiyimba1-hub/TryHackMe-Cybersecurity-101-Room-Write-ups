@@ -82,13 +82,13 @@ nmap -sU 192.168.124.211
 
 **Limiting target ports:** by default, Nmap scans only the 1,000 most common ports. Other options:
 
-`-F` — Fast mode, scans only the 100 most common ports; `-p[range]` — specify an exact range, e.g. `-p10-1024`, or `-p-` to scan **all** 65,535 ports (`-p1-65535`), the most thorough option; `-p1-1023` — scans just the "well-known" ports (1–1023), where most common services live.
+`-F`, Fast mode, scans only the 100 most common ports; `-p[range]`, specify an exact range, e.g. `-p10-1024`, or `-p-` to scan **all** 65,535 ports (`-p1-65535`), the most thorough option; `-p1-1023`, scans just the "well-known" ports (1–1023), where most common services live.
 
-**Option:** `-sT`; **Explanation:** TCP connect scan — complete three-way handshake.
-**Option:** `-sS`; **Explanation:** TCP SYN — only the first step of the handshake.
+**Option:** `-sT`; **Explanation:** TCP connect scan, complete three-way handshake.
+**Option:** `-sS`; **Explanation:** TCP SYN, only the first step of the handshake.
 **Option:** `-sU`; **Explanation:** UDP scan.
-**Option:** `-F`; **Explanation:** Fast mode — scans the 100 most common ports.
-**Option:** `-p[range]`; **Explanation:** Specify a port range — `-p-` scans all ports.
+**Option:** `-F`; **Explanation:** Fast mode, scans the 100 most common ports.
+**Option:** `-p[range]`; **Explanation:** Specify a port range, `-p-` scans all ports.
 
 ### Questions
 
@@ -183,7 +183,7 @@ nmap --host-timeout <time> MACHINE_IP
 
 **Explanation:** Sets the maximum time Nmap will spend waiting on a single slow or unresponsive host before giving up and moving on, useful to stop one bad host from stalling an entire scan.
 
-**Option:** `-T<0-5>`; **Explanation:** Timing template — paranoid(0), sneaky(1), polite(2), normal(3), aggressive(4), insane(5).
+**Option:** `-T<0-5>`; **Explanation:** Timing template, paranoid(0), sneaky(1), polite(2), normal(3), aggressive(4), insane(5).
 **Option:** `--min-parallelism`/`--max-parallelism <numprobes>`; **Explanation:** Min/max number of parallel probes.
 **Option:** `--min-rate`/`--max-rate <number>`; **Explanation:** Min/max packets-per-second rate.
 **Option:** `--host-timeout <time>`; **Explanation:** Max time to wait for a single target host.
@@ -224,7 +224,7 @@ nmap -sS 192.168.139.1 -oA gateway
 
 **Explanation:**
 
-`-oN <filename>` — normal, human-readable output; `-oX <filename>` — XML output (structured, good for parsing programmatically); `-oG <filename>` — grep-able output (one line per host, easy to process with `grep`/`awk`); `-oA <basename>` — writes **all three** formats at once, using the given basename with the appropriate extension for each (`.nmap`, `.xml`, `.gnmap`).
+`-oN <filename>`, normal, human-readable output; `-oX <filename>`, XML output (structured, good for parsing programmatically); `-oG <filename>`, grep-able output (one line per host, easy to process with `grep`/`awk`); `-oA <basename>`, writes **all three** formats at once, using the given basename with the appropriate extension for each (`.nmap`, `.xml`, `.gnmap`).
 
 Running `-oA gateway` produced three files: `gateway.nmap`, `gateway.xml`, and `gateway.gnmap`, meaning I only need to decide the output formats once, rather than re-running the scan multiple times for each format.
 
