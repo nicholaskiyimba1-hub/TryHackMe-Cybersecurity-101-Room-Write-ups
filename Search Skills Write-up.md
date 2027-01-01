@@ -58,9 +58,7 @@ Servers; Routers; Webcams; Industrial control systems; IoT devices; Firewalls; P
 
 ### Why It Matters
 
-Security professionals use Shodan to:
-
-Discover exposed assets; Audit public infrastructure; Identify vulnerable services; Understand attack surfaces.
+Security professionals may use Shodan to discover exposed assets, audit infrastructure they are authorized to assess, identify publicly reachable services, and understand an organization's external attack surface. Finding a device in Shodan does not itself authorize testing or interaction with that device.
 
 ---
 
@@ -68,11 +66,7 @@ Discover exposed assets; Audit public infrastructure; Identify vulnerable servic
 
 ### What is VirusTotal?
 
-VirusTotal is an online malware analysis platform that scans:
-
-Files; URLs; Domains; IP addresses; File hashes.
-
-using dozens of antivirus engines and threat intelligence feeds.
+VirusTotal is an online service that analyzes submitted files, URLs, domains, and IP addresses using multiple antivirus engines and other threat-intelligence sources. A file hash can also be searched to check whether VirusTotal already has information about that sample. Uploading a file may share it with VirusTotal and its security partners or community, depending on the service and settings, so confidential, personal, or proprietary files should not be submitted without authorization. Searching a hash first can sometimes provide useful information without uploading the file itself.
 
 ### Why It Matters
 
