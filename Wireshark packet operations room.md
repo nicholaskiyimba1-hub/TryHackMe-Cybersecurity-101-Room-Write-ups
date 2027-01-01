@@ -143,7 +143,7 @@ tcp.port == 80
 **English:** or; **C-like:** `||`; **Description:** Logical OR.
 **English:** not; **C-like:** !; **Description:** Logical NOT.
 
-The `!=` operator is valid in Wireshark display filters. However, fields can occur more than once in a packet, and `field != value` may match if at least one occurrence differs. When the intention is to exclude every packet containing a particular value, a negated equality expression such as `!(ip.addr == 10.10.10.111)` is often clearer. Choose the expression according to the intended logic rather than treating `!=` as deprecated.
+The `!=` operator is valid in current Wireshark display filters. Since Wireshark 3.6, `!=` means that all occurrences of the field must differ from the specified value, which is equivalent to negating an equality test such as `!(ip.addr == 10.10.10.111)`. The separate `!==` operator means that at least one occurrence differs. Older Wireshark versions used different `!=` semantics, so screenshots showing a yellow warning may reflect an older version. The meaning of a multi-valued field must be considered when choosing the operator.
 
 **The filter toolbar** helps build valid filters: filters are written in lowercase, support autocomplete broken down by "." per protocol field, and are colour-coded, green (valid), red (invalid), yellow (technically works but unreliable, should be rewritten).
 
@@ -248,12 +248,12 @@ http.request.uri matches "\.(php|html)"
 **`in`**, a set-membership operator, checking whether a field's value falls within a defined set:
 
 ```text
-tcp.port in {80 443 8080}
+tcp.port in {80, 443, 8080}
 ```
 
 **Explanation:** Filters for TCP packets where the port is 80, 443, *or* 8080, functionally equivalent to writing out three separate `||` conditions, but far more concise. This matched 58489 of the capture's 58653 packets (99.7%).
 
-![The `tcp.port in {80 443 8080}` filter applied, matching 58489 of 58653 packets (99.7%), shown in the status bar at the bottom of the window.](images/wireshark-in-operator.png)
+![The `tcp.port in {80, 443, 8080}` filter applied, matching 58489 of 58653 packets (99.7%), shown in the status bar at the bottom of the window.](images/wireshark-in-operator.png)
 
 **`upper`**, converts a string field to uppercase before comparison:
 
