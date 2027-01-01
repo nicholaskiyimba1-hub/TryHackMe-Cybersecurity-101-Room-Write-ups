@@ -10,12 +10,7 @@ Unlike offensive security, which focuses on discovering vulnerabilities through 
 
 # Learning Objectives
 
-* Understand the concept of Defensive Security
-* Differentiate between offensive and defensive security
-* Learn the responsibilities of Blue Teams
-* Understand Security Operations Centers (SOCs)
-* Explore common defensive security tools and technologies
-* Learn the fundamentals of security monitoring and incident response
+Understand the concept of Defensive Security; Differentiate between offensive and defensive security; Learn the responsibilities of Blue Teams; Understand Security Operations Centers (SOCs); Explore common defensive security tools and technologies; Learn the fundamentals of security monitoring and incident response.
 
 ---
 
@@ -35,12 +30,7 @@ A Blue Team is responsible for defending an organization's infrastructure agains
 
 Typical responsibilities include:
 
-* Monitoring systems
-* Detecting attacks
-* Investigating suspicious activity
-* Responding to incidents
-* Improving security controls
-* Reducing future risks
+Monitoring systems; Detecting attacks; Investigating suspicious activity; Responding to incidents; Improving security controls; Reducing future risks.
 
 Blue Teams work continuously to identify threats before they impact business operations.
 
@@ -62,13 +52,7 @@ Incident Response is the structured process of handling cybersecurity incidents.
 
 The typical lifecycle includes:
 
-* Preparation
-* Detection
-* Analysis
-* Containment
-* Eradication
-* Recovery
-* Lessons Learned
+Preparation; Detection; Analysis; Containment; Eradication; Recovery; Lessons Learned.
 
 Following a structured process minimizes damage and improves future security.
 
@@ -78,12 +62,7 @@ Following a structured process minimizes damage and improves future security.
 
 Throughout this room, I gained an understanding of:
 
-* Defensive security principles
-* Blue Team responsibilities
-* SOC operations
-* Incident response fundamentals
-* Security monitoring concepts
-* Threat detection methodologies
+Defensive security principles; Blue Team responsibilities; SOC operations; Incident response fundamentals; Security monitoring concepts; Threat detection methodologies.
 
 Although this room focused on concepts rather than hands-on exercises, it established the defensive mindset required for future SOC and incident response training.
 
@@ -95,12 +74,7 @@ The room introduced several tools commonly used by defensive security profession
 
 Examples include:
 
-* Security Information and Event Management (SIEM)
-* Intrusion Detection Systems (IDS)
-* Intrusion Prevention Systems (IPS)
-* Firewalls
-* Antivirus and Endpoint Protection Solutions
-* Log Management Platforms
+Security Information and Event Management (SIEM); Intrusion Detection Systems (IDS); Intrusion Prevention Systems (IPS); Firewalls; Antivirus and Endpoint Protection Solutions; Log Management Platforms.
 
 These tools help security teams monitor, detect, investigate, and respond to threats.
 
@@ -110,14 +84,7 @@ These tools help security teams monitor, detect, investigate, and respond to thr
 
 Defensive Security is applied to:
 
-* Continuous security monitoring
-* Threat detection
-* Malware investigation
-* Log analysis
-* Incident response
-* Security operations
-* Vulnerability management
-* Protecting enterprise environments
+Continuous security monitoring; Threat detection; Malware investigation; Log analysis; Incident response; Security operations; Vulnerability management; Protecting enterprise environments.
 
 Organizations rely on defensive security teams to maintain the confidentiality, integrity, and availability of their systems.
 
@@ -157,14 +124,7 @@ Defensive Security involves collaboration between SOC analysts, incident respond
 
 # Practical Skills Gained
 
-* Understanding defensive security principles
-* Security monitoring awareness
-* Blue Team fundamentals
-* SOC operations
-* Incident response lifecycle
-* Threat detection concepts
-* Security event analysis
-* Cybersecurity terminology
+Understanding defensive security principles; Security monitoring awareness; Blue Team fundamentals; SOC operations; Incident response lifecycle; Threat detection concepts; Security event analysis; Cybersecurity terminology.
 
 ---
 
@@ -186,11 +146,7 @@ This room introduced several new cybersecurity roles and concepts, including SOC
 
 Defensive Security forms the foundation of careers such as:
 
-* SOC Analyst
-* Incident Responder
-* Threat Hunter
-* Digital Forensics Analyst
-* Security Engineer
+SOC Analyst; Incident Responder; Threat Hunter; Digital Forensics Analyst; Security Engineer.
 
 Understanding these concepts is essential before working with SIEM platforms, security monitoring tools, and enterprise environments.
 
