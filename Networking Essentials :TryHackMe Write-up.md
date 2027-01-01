@@ -6,11 +6,7 @@ In this room, I learned the essential networking protocols and services that all
 
 The topics covered include:
 
-- DHCP (Dynamic Host Configuration Protocol)
-- ARP (Address Resolution Protocol)
-- ICMP (Internet Control Message Protocol)
-- Routing
-- NAT (Network Address Translation)
+DHCP (Dynamic Host Configuration Protocol); ARP (Address Resolution Protocol); ICMP (Internet Control Message Protocol); Routing; NAT (Network Address Translation).
 
 ---
 
@@ -18,12 +14,7 @@ The topics covered include:
 
 After completing this room, I can:
 
-- Explain how devices automatically obtain network configurations.
-- Describe how IP addresses are translated into MAC addresses.
-- Use ICMP for connectivity testing and troubleshooting.
-- Understand how routers determine paths across networks.
-- Explain why NAT is necessary and how it conserves IPv4 addresses.
-- Interpret packet captures related to these networking protocols.
+Explain how devices automatically obtain network configurations.; Describe how IP addresses are translated into MAC addresses.; Use ICMP for connectivity testing and troubleshooting.; Understand how routers determine paths across networks.; Explain why NAT is necessary and how it conserves IPv4 addresses.; Interpret packet captures related to these networking protocols.
 
 ---
 
@@ -35,10 +26,7 @@ DHCP automatically assigns network configurations to devices when they join a ne
 
 Without DHCP, every device would require manual configuration of:
 
-- IP Address
-- Subnet Mask
-- Default Gateway
-- DNS Server
+IP Address; Subnet Mask; Default Gateway; DNS Server.
 
 This would become impractical in large networks.
 
@@ -52,8 +40,7 @@ DHCP operates using four steps known as **DORA**.
 
 The client broadcasts a DHCP Discover packet to locate a DHCP server.
 
-- Source IP: **0.0.0.0**
-- Destination IP: **255.255.255.255**
+Source IP: **0.0.0.0**; Destination IP: **255.255.255.255**.
 
 The client has not yet received an IP address, so it must broadcast.
 
@@ -81,11 +68,7 @@ The client is now fully configured and can communicate on the network.
 
 ## Key Concepts
 
-- DHCP uses UDP.
-- Server Port: **67**
-- Client Port: **68**
-- Clients begin with IP address **0.0.0.0**.
-- Broadcast address used: **255.255.255.255**.
+DHCP uses UDP.; Server Port: **67**; Client Port: **68**; Clients begin with IP address **0.0.0.0**.; Broadcast address used: **255.255.255.255**.
 
 ---
 
@@ -141,9 +124,7 @@ The sender stores this information in its ARP cache and can now communicate dire
 
 ## Important Notes
 
-- ARP operates directly over Ethernet.
-- It is not encapsulated inside IP or UDP.
-- ARP bridges Layer 3 addressing with Layer 2 addressing.
+ARP operates directly over Ethernet.; It is not encapsulated inside IP or UDP.; ARP bridges Layer 3 addressing with Layer 2 addressing.
 
 ---
 
@@ -153,9 +134,7 @@ The sender stores this information in its ARP cache and can now communicate dire
 
 ICMP is used primarily for:
 
-- Diagnostics
-- Connectivity testing
-- Error reporting
+Diagnostics; Connectivity testing; Error reporting.
 
 It is not used for carrying application data.
 
@@ -189,8 +168,7 @@ Each router decreases TTL by one.
 
 When TTL reaches zero:
 
-- The router discards the packet.
-- It sends back an ICMP Time Exceeded (Type 11) message.
+The router discards the packet.; It sends back an ICMP Time Exceeded (Type 11) message.
 
 By gradually increasing TTL values, traceroute discovers every router along the path.
 
@@ -198,10 +176,7 @@ By gradually increasing TTL values, traceroute discovers every router along the 
 
 ## Key Concepts
 
-- Ping determines whether a host is reachable.
-- Traceroute reveals intermediate routers.
-- RTT measures latency.
-- Packet loss may indicate congestion or connectivity issues.
+Ping determines whether a host is reachable.; Traceroute reveals intermediate routers.; RTT measures latency.; Packet loss may indicate congestion or connectivity issues.
 
 ---
 
@@ -221,42 +196,34 @@ Each router only decides the next hop.
 
 ### OSPF
 
-- Open standard
-- Shares network topology
-- Calculates the shortest path
+Open standard; Shares network topology; Calculates the shortest path.
 
 ---
 
 ### EIGRP
 
-- Cisco proprietary protocol
-- Uses bandwidth and delay metrics
-- Fast convergence
+Cisco proprietary protocol; Uses bandwidth and delay metrics; Fast convergence.
 
 ---
 
 ### BGP
 
-- Primary routing protocol of the Internet
-- Exchanges routes between different organizations (Autonomous Systems)
+Primary routing protocol of the Internet; Exchanges routes between different organizations (Autonomous Systems).
 
 ---
 
 ### RIP
 
-- Simple routing protocol
-- Chooses the route with the fewest hops
+Simple routing protocol; Chooses the route with the fewest hops.
 
 ---
 
 ## Comparison
 
-| Protocol | Purpose |
-|----------|----------|
-| OSPF | Shortest path routing |
-| EIGRP | Cisco proprietary routing |
-| BGP | Internet-wide routing |
-| RIP | Hop-count based routing |
+**Protocol:** OSPF; **Purpose:** Shortest path routing.
+**Protocol:** EIGRP; **Purpose:** Cisco proprietary routing.
+**Protocol:** BGP; **Purpose:** Internet-wide routing.
+**Protocol:** RIP; **Purpose:** Hop-count based routing.
 
 ---
 
@@ -304,13 +271,11 @@ The Internet only sees the router's public address.
 
 The router maintains a table that maps:
 
-- Private IP
-- Private Port
+Private IP; Private Port.
 
 to
 
-- Public IP
-- Public Port
+Public IP; Public Port.
 
 This allows thousands of simultaneous connections while using a single public IP.
 
@@ -318,9 +283,7 @@ This allows thousands of simultaneous connections while using a single public IP
 
 ## Benefits
 
-- Conserves public IPv4 addresses.
-- Allows many devices to share one Internet connection.
-- Hides internal network addressing from external networks.
+Conserves public IPv4 addresses.; Allows many devices to share one Internet connection.; Hides internal network addressing from external networks.
 
 ---
 
@@ -374,11 +337,7 @@ along with the room flag.
 
 This exercise reinforced several important Linux concepts:
 
-- Variables must be referenced correctly using `$variable`.
-- Bash expands wildcard patterns such as `*.log`.
-- File paths must be written correctly.
-- Absolute paths prevent file lookup errors.
-- Reading error messages helps locate mistakes quickly.
+Variables must be referenced correctly using `$variable`.; Bash expands wildcard patterns such as `*.log`.; File paths must be written correctly.; Absolute paths prevent file lookup errors.; Reading error messages helps locate mistakes quickly.
 
 ---
 
@@ -386,11 +345,7 @@ This exercise reinforced several important Linux concepts:
 
 After completing this room, I understand how the major networking components work together:
 
-1. **DHCP** automatically assigns network configuration.
-2. **ARP** translates IP addresses into MAC addresses.
-3. **ICMP** diagnoses network connectivity.
-4. **Routing** forwards packets across different networks.
-5. **NAT** enables multiple devices to share a public IP address.
+**DHCP** automatically assigns network configuration.; **ARP** translates IP addresses into MAC addresses.; **ICMP** diagnoses network connectivity.; **Routing** forwards packets across different networks.; **NAT** enables multiple devices to share a public IP address.
 
 These technologies work together whenever a device connects to a network and accesses resources on the Internet.
 
@@ -398,19 +353,10 @@ These technologies work together whenever a device connects to a network and acc
 
 # Skills Gained
 
-- Networking Fundamentals
-- DHCP Configuration Process
-- ARP Resolution
-- ICMP Diagnostics
-- Ping and Traceroute
-- Routing Concepts
-- Routing Protocol Basics
-- NAT Fundamentals
-- Packet Flow Analysis
-- Linux Networking Concepts
+Networking Fundamentals; DHCP Configuration Process; ARP Resolution; ICMP Diagnostics; Ping and Traceroute; Routing Concepts; Routing Protocol Basics; NAT Fundamentals; Packet Flow Analysis; Linux Networking Concepts.
 
 ---
 
 # Final Thoughts
 
-This room strengthened my understanding of how devices communicate across local and global networks. Rather than viewing protocols such as DHCP, ARP, ICMP, Routing, and NAT as isolated concepts, I now understand how they work together to enable seamless communication—from obtaining an IP address to successfully reaching a destination on the Internet. The practical exercise also reinforced Bash scripting fundamentals and highlighted the importance of careful troubleshooting when working with Linux systems.
+This room strengthened my understanding of how devices communicate across local and global networks. Rather than viewing protocols such as DHCP, ARP, ICMP, Routing, and NAT as isolated concepts, I now understand how they work together to enable seamless communication, from obtaining an IP address to successfully reaching a destination on the Internet. The practical exercise also reinforced Bash scripting fundamentals and highlighted the importance of careful troubleshooting when working with Linux systems.
