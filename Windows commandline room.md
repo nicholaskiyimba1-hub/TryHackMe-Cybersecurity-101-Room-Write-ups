@@ -90,7 +90,7 @@ ipconfig /all
 ping target_name
 ```
 
-**Explanation:** Sends ICMP packets to the target and listens for replies, to confirm the target is reachable. The output also reports round-trip time statistics and packet loss, which is useful for judging connection quality, not just reachability.
+**Explanation:** Sends ICMP Echo Request packets to the target and listens for Echo Replies. A reply shows that the target or an intermediate device responded to ICMP, but a lack of replies does not prove the host is offline because firewalls and network policies may block ICMP. The output also reports round-trip time and packet loss for the probes.
 
 ```text
 tracert target_name
@@ -114,7 +114,7 @@ I then looked at some useful `netstat` options (found via `netstat -h` for the f
 
 `-a` — shows all connections and listening ports, not just established ones; `-b` — shows the executable/program responsible for each listening port or connection; `-o` — shows the process ID (PID) associated with each connection; `-n` — displays addresses and ports numerically rather than resolving names.
 
-Combined as `netstat -abon`, this gives a very complete picture: for example, being able to see that `sshd.exe` is the process listening on port 22, along with its PID. From a security standpoint, this combination is genuinely useful for spotting unexpected listening ports or unfamiliar processes accepting connections on a machine.
+Combined as `netstat -abon`, this can provide a useful view of listening ports, associated executables, and process IDs. The `-b` option may require administrative privileges. From a security standpoint, this can help identify unexpected listening ports or unfamiliar processes accepting connections on a machine.
 
 ### Questions
 
