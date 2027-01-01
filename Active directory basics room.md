@@ -50,7 +50,7 @@ Active Directory works as a catalogue of "objects" that exist on the network. Th
 
 **People** – actual staff who need network access; **Services** – accounts used to run services (e.g. IIS or MSSQL), which only get the specific privileges needed to run that service, rather than broad access.
 
-**Machines** – every computer that joins the domain gets its own machine object, which is also a security principal with its own account. Machine accounts are local administrators on their own assigned computer, and are meant to only be used by that computer itself. Machine account names follow a predictable pattern: the computer's name followed by a `$`, so a computer named `TOM-PC` would have a machine account called `TOM-PC$`. Their passwords are automatically rotated and are typically 120 random characters long, making them far stronger than a typical user password.
+**Machines** – every computer that joins the domain gets its own machine object, which is also a security principal with its own account. Each domain-joined computer uses its machine account to authenticate to the domain and establish its secure channel. The machine account is not automatically a local administrator account on the computer. Machine account names follow a predictable pattern: the computer's name followed by a `$`, so a computer named `TOM-PC` would have a machine account called `TOM-PC$`. Their passwords are automatically rotated and are typically 120 random characters long, making them far stronger than a typical user password.
 
 **Security Groups** – also security principals, these let permissions be assigned to a whole group at once rather than to individual users one by one. Groups can contain users, machines, and even other groups. Some of the most important default groups are:
 
@@ -62,7 +62,7 @@ Active Directory works as a catalogue of "objects" that exist on the network. Th
 **Security Group:** Domain Computers; **Description:** Includes every computer in the domain.
 **Security Group:** Domain Controllers; **Description:** Includes every DC in the domain.
 
-**Active Directory Users and Computers (ADUC)** is the main tool for managing these objects, opened from the Start Menu on the Domain Controller. It shows the hierarchy of users, computers, and groups, organised into **Organizational Units (OUs)**, container objects used to group users/machines that should share the same policies. A user can only be a member of one OU at a time. On the lab DC, there was already a `THM` OU containing sub-OUs for IT, Management, Marketing, R&D, and Sales, mirroring the business's actual department structure, which is a common and sensible way to organise OUs.
+**Active Directory Users and Computers (ADUC)** is the main tool for managing these objects, opened from the Start Menu on the Domain Controller. It shows the hierarchy of users, computers, and groups, organised into **Organizational Units (OUs)**, container objects used to group users/machines that should share the same policies. An AD object is located in one OU or container at a time. This is different from security-group membership: a user can belong to multiple security groups. On the lab DC, there was already a `THM` OU containing sub-OUs for IT, Management, Marketing, R&D, and Sales, mirroring the business's actual department structure, which is a common and sensible way to organise OUs.
 
 Aside from custom OUs, Windows creates some default containers automatically:
 
@@ -72,7 +72,7 @@ Aside from custom OUs, Windows creates some default containers automatically:
 
 Even though both OUs and groups are used to "organise" objects, their purposes are different:
 
-**OUs** are for applying policies, since a user can only be in one OU, it makes sense that policies applied by OU membership represent a single, consistent set of rules for that user; **Security Groups** are for granting permissions over resources (like a shared folder), a user can belong to many groups at once, which is exactly what's needed since someone might need access to multiple different resources.
+**OUs** provide a way to organise directory objects and define the scope for Group Policy and delegated administration. An object is located in one OU or container at a time, although OUs can be nested. **Security Groups** are commonly used to assign permissions to resources such as shared folders. A user can belong to multiple security groups and can therefore receive permissions through several group memberships.
 
 ### Questions
 
@@ -208,9 +208,9 @@ To verify both GPOs worked, I logged in via RDP as Mark (a Marketing department 
 
 ### Explanation
 
-In a Windows domain, all credentials are stored on the Domain Controller. Whenever a user authenticates to any service using domain credentials, that service has to check with the DC to confirm the credentials are valid. Two protocols handle this:
+In a Windows domain, domain account information is maintained by Active Directory on Domain Controllers. The authentication flow depends on the protocol. With Kerberos, the Domain Controller's Key Distribution Center issues tickets, and a service can validate a service ticket without contacting the Domain Controller for every individual service request. With NTLM-based domain authentication, the server may involve a Domain Controller to validate the challenge-response exchange. Two authentication mechanisms covered in this room are:
 
-**Kerberos** – the default authentication protocol on any modern Windows domain; **NetNTLM** – a legacy protocol kept around mainly for backward compatibility; considered obsolete but still commonly enabled alongside Kerberos on most networks.
+**Kerberos** is the preferred default authentication protocol in modern Windows domains. **NTLM**, including network challenge-response exchanges often referred to as NetNTLM, remains available for compatibility and for situations where Kerberos cannot be used.
 
 **Kerberos Authentication** works using tickets, which act as proof that a user has already authenticated successfully:
 
@@ -274,7 +274,7 @@ This room was an introduction to the core concepts of Active Directory and Windo
 
 ## Key Takeaways
 
-Learned why Windows domains exist: centralising identity and policy management at scale, instead of configuring every machine individually.; Understood the core AD object types, users, machine accounts, and security groups, and that all three are "security principals."; Learned the difference between OUs (used for applying policies, one per user) and Security Groups (used for granting resource permissions, many per user).; Practiced real AD administration: deleting a protected OU, syncing users to an org chart, and delegating specific admin rights (password resets) to a non-admin user.; Learned how to organise computer objects into Workstations, Servers, and Domain Controllers OUs for more precise policy targeting.; Understood how GPOs are created, linked, and inherited down the OU tree, and built two working GPOs (Control Panel restriction and auto-lock screen).; Learned the mechanics of both Kerberos (ticket-based) and NetNTLM (challenge-response) authentication, and why Kerberos is preferred from a security standpoint.; Understood how trees, forests, and trust relationships let multiple domains coexist and share resources in a controlled way.
+Learned why Windows domains exist: centralising identity and policy management at scale, instead of configuring every machine individually.; Understood the core AD object types, users, machine accounts, and security groups, and that all three are "security principals."; Learned the difference between OUs (used to organise objects, scope Group Policy, and delegate administration) and Security Groups (commonly used for granting resource permissions, with users able to belong to multiple groups).; Practiced real AD administration: deleting a protected OU, syncing users to an org chart, and delegating specific admin rights (password resets) to a non-admin user.; Learned how to organise computer objects into Workstations, Servers, and Domain Controllers OUs for more precise policy targeting.; Understood how GPOs are created, linked, and inherited down the OU tree, and built two working GPOs (Control Panel restriction and auto-lock screen).; Learned the mechanics of both Kerberos (ticket-based) and NetNTLM (challenge-response) authentication, and why Kerberos is preferred from a security standpoint.; Understood how trees, forests, and trust relationships let multiple domains coexist and share resources in a controlled way.
 
 ## Conclusion
 
