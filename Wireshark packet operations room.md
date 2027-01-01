@@ -145,9 +145,9 @@ tcp.port == 80
 
 The `!=` operator is valid in current Wireshark display filters. Since Wireshark 3.6, `!=` means that all occurrences of the field must differ from the specified value, which is equivalent to negating an equality test such as `!(ip.addr == 10.10.10.111)`. The separate `!==` operator means that at least one occurrence differs. Older Wireshark versions used different `!=` semantics, so screenshots showing a yellow warning may reflect an older version. The meaning of a multi-valued field must be considered when choosing the operator.
 
-**The filter toolbar** helps build valid filters: filters are written in lowercase, support autocomplete broken down by "." per protocol field, and are colour-coded, green (valid), red (invalid), yellow (technically works but unreliable, should be rewritten).
+**The filter toolbar helps build valid filters. It supports autocomplete as a field expression is typed and uses colour cues to indicate whether an expression is accepted or has a warning. The exact warning behaviour can vary by Wireshark version and by the expression being used. In the room's screenshot, the yellow warning for `ip.proto != 6` reflects older multi-value comparison semantics; it should not be generalized to mean that every yellow filter is unreliable.
 
-![The filter bar's three-colour system: green for a valid filter (ip.proto == 6), red for an invalid filter (ip.protoo == 6, a typo), and yellow for a filter that works but is unreliable (ip.proto != 6).](images/wireshark-filter-colours.png)
+![The filter bar's three-colour system: green for a valid filter (ip.proto == 6), red for an invalid filter (ip.protoo == 6, a typo), and yellow for the version-specific warning shown for `ip.proto != 6`.](images/wireshark-filter-colours.png)
 
 ![The filter toolbar's features labelled: Bookmarks (left), Autocomplete suggestions as a filter is typed, Clear filter, and View filter history (right).](images/wireshark-filter-toolbar-features.png)
 
