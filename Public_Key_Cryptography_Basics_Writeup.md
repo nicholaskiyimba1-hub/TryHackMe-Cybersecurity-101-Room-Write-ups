@@ -16,9 +16,7 @@ The section then introduced asymmetric encryption, RSA, Diffie-Hellman key excha
 
 One of the main things I learned was the common usage of asymmetric encryption.
 
-Asymmetric encryption is slower compared to symmetric encryption. Because of this, asymmetric cryptography can be used to securely exchange a key that will then be used with symmetric encryption.
-
-For example, if Person A wants to communicate with Person B, asymmetric cryptography can be used to securely establish or exchange a symmetric key. After that, symmetric encryption can be used for the actual communication because it is much faster and more efficient.
+Asymmetric cryptographic operations are generally more computationally expensive than symmetric encryption. In modern secure protocols, public-key techniques are commonly used to authenticate peers and establish or derive shared key material. A key-agreement protocol such as Diffie-Hellman does not directly encrypt and transmit the symmetric key; both parties independently derive matching shared secret material. A key-derivation function then produces symmetric session keys, which are used to protect the bulk of the communication efficiently.
 
 My understanding is therefore:
 
@@ -104,7 +102,7 @@ e × d ≡ 1 (mod φ(n))
 
 This means that the product of `e` and `d` must leave a remainder of `1` when divided by `φ(n)`.
 
-My original attempt at choosing `e = 7` and `d = 13` was incorrect for the small example I was using. This was one of the calculations I needed to correct while reviewing my understanding.
+The values `p = 2` and `q = 3` make `n = 6` and `φ(n) = 2`, which is too small to choose a valid RSA public exponent satisfying the usual requirement `1 < e < φ(n)`. Therefore, this toy modulus cannot form a usable RSA example. It is better to use larger distinct primes even for a classroom calculation. For example, with `p = 3` and `q = 11`, `n = 33` and `φ(n) = 20`. Choosing `e = 3` gives `d = 7`, because `3 × 7 ≡ 1 (mod 20)`. These tiny values illustrate the arithmetic only and provide no security.
 
 The general idea I understood from RSA is that Person A can encrypt a message using the recipient's public key, and the recipient can use the corresponding private key to recover the plaintext.
 
@@ -134,6 +132,8 @@ For my example I used:
 M = 17
 R = 23
 ```
+
+The generator is reduced modulo the prime modulus, so `23 mod 17 = 6`. For a valid Diffie-Hellman group, the public generator and private exponents must be selected for the intended group. This small example is only for arithmetic practice and is not secure.
 
 Alice chose:
 
@@ -197,16 +197,16 @@ Therefore:
 B = 23^10 mod 17
 ```
 
-This calculation gives:
+Since `23 mod 17 = 6`, this is equivalent to `6^10 mod 17`, which gives:
 
 ```text
-B = 4
+B = 15
 ```
 
 Therefore Bob's public value is:
 
 ```text
-B = 4
+B = 15
 ```
 
 The public values can be exchanged publicly. An eavesdropper can see the public values, but the private integers remain secret.
@@ -230,21 +230,21 @@ K = A^F mod M
 Using the values above:
 
 ```text
-K = 4^2 mod 17
-K = 16
+K = 15^2 mod 17
+K = 4
 ```
 
 Bob calculates:
 
 ```text
 K = 2^10 mod 17
-K = 16
+K = 4
 ```
 
 Therefore both sides obtain:
 
 ```text
-K = 16
+K = 4
 ```
 
 This demonstrates the main idea I was trying to understand: Alice and Bob can arrive at the same shared secret without directly sending that secret across the network.
@@ -505,7 +505,7 @@ During penetration-testing CTFs, private SSH keys can sometimes be found on comp
 
 This is a CTF/attack scenario and is not a recommendation to leave private keys behind on real systems.
 
-The task also involved locating an SSH private key file and inspecting its contents to identify the algorithm.
+The task involved locating an SSH private key file and identifying its key type. In practice, it is safer to use a tool such as `ssh-keygen -lf <keyfile>` to display key information and a fingerprint rather than printing the private-key contents to the terminal or exposing them in logs.
 
 ---
 
@@ -517,11 +517,9 @@ A digital signature is used to provide authenticity and integrity for data.
 
 My initial understanding was that a hash of a document or message could be protected using the sender's private key, and that the receiver could use the sender's public key to verify the signature.
 
-The basic process I learned is:
+The basic process is that a digital-signature algorithm signs the message or a digest of it using the sender's private signing key. The message and signature are sent to the receiver. The receiver uses the corresponding public key and the signature-verification algorithm to verify that the signature matches the received message. The exact operation depends on the signature scheme; it is not simply generic encryption of a hash with the private key.
 
-A message or document is hashed.; A digital signature is generated using the sender's private signing key.; The message and signature are sent to the receiver.; The receiver uses the sender's public key to verify the signature.; The receiver can also hash the received data and use the verification process to confirm that the data corresponds to the signature.
-
-If verification succeeds, this provides evidence that the data came from the holder of the corresponding private signing key and that the signed data has not been modified.
+If verification succeeds using a trusted public key, it provides evidence that the signature was produced by the holder of the corresponding private signing key and that the signed data has not been modified. The signature alone does not establish the real-world identity of the signer; the public key must be reliably associated with that identity, for example through a trusted certificate or another verified key-distribution method.
 
 Digital signatures are therefore concerned with authenticity and integrity rather than confidentiality.
 
@@ -535,7 +533,7 @@ I learned about a chain of trust involving:
 
 Root certificate authorities; Certificate authorities/intermediate authorities; Website certificates.
 
-A web browser can use the certificate presented by a website and verify its chain against trusted certificate authorities.
+A web browser can validate a website certificate by checking its signature chain to a trusted root, the hostname, validity period, and relevant certificate constraints and revocation information where applicable. A valid certificate helps authenticate control of the hostname; it does not prove that the website's content or business is trustworthy.
 
 Certificates also have expiry dates, so they are not valid indefinitely.
 
@@ -545,7 +543,7 @@ Certificates also have expiry dates, so they are not valid indefinitely.
 
 PGP/GPG is used to encrypt and sign information or data. It can also be used to decrypt protected information.
 
-GPG is an open-source tool and supports a variety of Linux distributions.
+GnuPG (GPG) is an open-source implementation of the OpenPGP standard and is available on many operating systems, including common Linux distributions.
 
 I learned that it can be used for encryption, decryption, and key management.
 
@@ -555,11 +553,7 @@ One of the commands I learned is:
 gpg
 ```
 
-The `-e` option is used for encryption:
-
-```bash
-gpg -e
-```
+The `-e` option selects public-key encryption. It normally needs a recipient option such as `-r recipient` and an input file or data source. For example, `gpg -e -r recipient@example.com document.txt` encrypts the file for the recipient's public key, assuming that key is available and trusted as appropriate.
 
 The `-c` option is used for symmetric encryption:
 
