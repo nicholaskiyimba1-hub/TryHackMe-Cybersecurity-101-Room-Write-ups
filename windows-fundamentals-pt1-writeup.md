@@ -12,7 +12,7 @@ This task gave a short history of Windows. It has been around since 1985 and is 
 
 I learned about how Windows has evolved over the years: Windows XP was popular for a long time, then Windows Vista was released as a major overhaul but was not well received. Windows 7 followed and was much more successful, then Windows 8.x came and went quickly, and eventually Windows 10 and now Windows 11 became the current versions for desktop computers. On the server side, the current version is Windows Server 2025.
 
-Windows 11 comes in two editions, Home and Pro, and one of the differences is that Pro supports BitLocker device encryption, which is not available on the Home edition.
+Windows 11 is available in multiple editions, including Home and Pro. Some security and management features differ by edition. BitLocker management features are available in Pro and higher editions, while some Home devices support a more limited form of Device Encryption when hardware and configuration requirements are met.
 
 ## Task 2: The Desktop GUI
 
@@ -30,7 +30,7 @@ For this task I started the lab machine, which is a Windows Server 2019 Standard
 
 This task introduced NTFS (New Technology File System), which is the file system used by modern Windows installations. Before NTFS, Windows used FAT16/FAT32 and HPFS. FAT partitions are still commonly found today, but usually on USB drives and memory cards rather than on the main drive of a Windows computer.
 
-NTFS is a journaling file system, meaning it can repair files and folders automatically after a failure using information stored in a log. This is something FAT is not able to do. NTFS also improved on older file systems by:
+NTFS is a journaling file system. It records metadata changes in a transaction log so that the file system can recover to a consistent state after certain failures. This does not mean NTFS can automatically repair damaged file contents, and journaling does not prevent every kind of data loss. NTFS also improved on older file systems by:
 
 Supporting files larger than 4GB; Allowing specific permissions to be set on folders and files; Supporting folder and file compression; Supporting encryption (Encrypting File System).
 
