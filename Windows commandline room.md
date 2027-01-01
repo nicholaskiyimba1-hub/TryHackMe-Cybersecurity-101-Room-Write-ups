@@ -30,7 +30,7 @@ Since this was the first connection to this target, I was prompted to trust the 
 
 ### Explanation
 
-Commands can only be run from within the Windows **Path**, the set of directories Windows searches through to find the executable for a command I type. I can check the current path with:
+When I enter a command without specifying its full path, Windows searches locations such as the current directory and directories listed in the `PATH` environment variable to find an executable. Built-in commands are handled by the command interpreter, and an executable can also be launched by providing its full path. I can inspect environment variables, including `PATH`, with:
 
 ```text
 set
@@ -96,13 +96,13 @@ ping target_name
 tracert target_name
 ```
 
-**Explanation:** Traces the actual network path (each router/hop) a packet takes to reach the target, by relying on routers along the way reporting back once a packet's time-to-live (TTL) expires. Useful for identifying exactly where a connection is failing or slowing down, rather than just knowing the destination is unreachable.
+**Explanation:** Attempts to reveal the sequence of network hops toward the target by sending probes with increasing TTL values and receiving ICMP responses from routers or the destination. Some routers do not respond, and load balancing or filtering can affect the results, so the displayed route may be incomplete and does not always identify exactly where a connection is failing.
 
 ```text
 nslookup example.com
 ```
 
-**Explanation:** Looks up the IP address(es) associated with a domain name, using the system's default DNS server. Providing a second argument, e.g. `nslookup example.com 1.1.1.1`, forces the lookup to use a specific DNS server instead (in this case, Cloudflare's `1.1.1.1`), useful for comparing whether different DNS servers are returning different results, which can indicate DNS poisoning or misconfiguration.
+**Explanation:** Looks up the IP address(es) associated with a domain name, using the system's default DNS server. Providing a second argument, e.g. `nslookup example.com 1.1.1.1`, forces the lookup to use a specific DNS server instead (in this case, Cloudflare's `1.1.1.1`). Comparing resolvers can help investigate DNS differences, but different answers can also be legitimate because of caching, geographic load balancing, split-horizon DNS, or other configuration. A difference alone does not prove DNS poisoning.
 
 ```text
 netstat
