@@ -10,15 +10,7 @@ In this room, I learned the fundamentals of Linux shells and Bash scripting. The
 
 By the end of this room, I was able to:
 
-- Understand what a Linux shell is and its role in an operating system.
-- Differentiate between Bash, Fish, and Zsh.
-- Navigate the Linux command line using essential commands.
-- Understand the basic structure of a Bash script.
-- Use variables, loops, conditional statements, and comments in Bash scripts.
-- Execute Bash scripts and manage execution permissions.
-- Read, debug, and modify an existing Bash script.
-- Search files using `grep`.
-- Work with Linux file paths and directories.
+Understand what a Linux shell is and its role in an operating system.; Differentiate between Bash, Fish, and Zsh.; Navigate the Linux command line using essential commands.; Understand the basic structure of a Bash script.; Use variables, loops, conditional statements, and comments in Bash scripts.; Execute Bash scripts and manage execution permissions.; Read, debug, and modify an existing Bash script.; Search files using `grep`.; Work with Linux file paths and directories.
 
 ---
 
@@ -36,15 +28,13 @@ Instead of interacting directly with the operating system, users interact with t
 
 During this room, I reviewed several important Linux commands.
 
-| Command | Purpose |
-|---------|---------|
-| `pwd` | Displays the current working directory. |
-| `cd` | Changes the current directory. |
-| `ls` | Lists files and directories. |
-| `cat` | Displays the contents of a file. |
-| `grep` | Searches for text or patterns inside files. |
-| `history` | Displays previously executed commands. |
-| `echo` | Prints text or variable values to the terminal. |
+**Command:** `pwd`; **Purpose:** Displays the current working directory..
+**Command:** `cd`; **Purpose:** Changes the current directory..
+**Command:** `ls`; **Purpose:** Lists files and directories..
+**Command:** `cat`; **Purpose:** Displays the contents of a file..
+**Command:** `grep`; **Purpose:** Searches for text or patterns inside files..
+**Command:** `history`; **Purpose:** Displays previously executed commands..
+**Command:** `echo`; **Purpose:** Prints text or variable values to the terminal..
 
 ---
 
@@ -52,25 +42,15 @@ During this room, I reviewed several important Linux commands.
 
 ### Bash (Bourne Again Shell)
 
-- Default shell on most Linux distributions.
-- Excellent scripting support.
-- Command history.
-- Tab completion.
-- Most commonly used in cybersecurity and system administration.
+Default shell on most Linux distributions.; Excellent scripting support.; Command history.; Tab completion.; Most commonly used in cybersecurity and system administration.
 
 ### Fish (Friendly Interactive Shell)
 
-- Beginner-friendly.
-- Built-in syntax highlighting.
-- Auto spell correction.
-- Interactive command suggestions.
+Beginner-friendly.; Built-in syntax highlighting.; Auto spell correction.; Interactive command suggestions.
 
 ### Zsh (Z Shell)
 
-- Advanced tab completion.
-- Auto correction.
-- Extensive customization.
-- Supports plugins such as Oh My Zsh.
+Advanced tab completion.; Auto correction.; Extensive customization.; Supports plugins such as Oh My Zsh.
 
 ---
 
@@ -302,8 +282,7 @@ cat /var/log authentication.log
 
 This produced an error because:
 
-- `/var/log` is a directory.
-- `authentication.log` was interpreted as a file in the current directory (`/home/user`).
+`/var/log` is a directory.; `authentication.log` was interpreted as a file in the current directory (`/home/user`).
 
 The correct command was:
 
@@ -317,32 +296,13 @@ This reinforced the importance of using the correct absolute file path.
 
 # Key Takeaways
 
-- A shell acts as the communication layer between the user and Linux.
-- Bash is the standard shell used on most Linux systems and is heavily used in cybersecurity.
-- Shell scripts automate repetitive tasks.
-- Variables store reusable information.
-- Loops reduce repetitive code.
-- Conditional statements allow scripts to make decisions.
-- `chmod +x` grants execution permission.
-- `./script.sh` executes a script located in the current directory.
-- `grep` is an essential command for searching text inside files.
-- Reading error messages carefully is often enough to identify and fix problems.
-- Understanding file paths is critical when working in Linux.
+A shell acts as the communication layer between the user and Linux.; Bash is the standard shell used on most Linux systems and is heavily used in cybersecurity.; Shell scripts automate repetitive tasks.; Variables store reusable information.; Loops reduce repetitive code.; Conditional statements allow scripts to make decisions.; `chmod +x` grants execution permission.; `./script.sh` executes a script located in the current directory.; `grep` is an essential command for searching text inside files.; Reading error messages carefully is often enough to identify and fix problems.; Understanding file paths is critical when working in Linux.
 
 ---
 
 # Skills Gained
 
-- Linux command-line navigation
-- Bash shell fundamentals
-- Bash scripting basics
-- Variables and user input
-- Loops and conditional statements
-- Script execution and permissions
-- Linux file path management
-- Basic script debugging
-- Text searching with `grep`
-- Practical troubleshooting
+Linux command-line navigation; Bash shell fundamentals; Bash scripting basics; Variables and user input; Loops and conditional statements; Script execution and permissions; Linux file path management; Basic script debugging; Text searching with `grep`; Practical troubleshooting.
 
 ---
 
