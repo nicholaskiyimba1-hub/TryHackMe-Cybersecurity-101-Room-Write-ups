@@ -128,7 +128,7 @@ Microsoft's own recommendation is to leave these settings at their defaults unle
 
 This section covers hardware-based security features:
 
-**Core isolation (Memory integrity)** — prevents malicious code from being inserted into high-security processes by isolating them in a protected area of memory; **Security processor** — relates to the **Trusted Platform Module (TPM)**, a hardware-based security chip.
+**Core isolation (Memory integrity)** — uses virtualization-based security and Hypervisor-protected Code Integrity (HVCI) to help protect kernel-mode code integrity by running code-integrity enforcement in an isolated environment; **Security processor** — relates to the **Trusted Platform Module (TPM)**, a hardware-based security component that can protect cryptographic keys and support platform security functions.
 
 ### Questions
 
