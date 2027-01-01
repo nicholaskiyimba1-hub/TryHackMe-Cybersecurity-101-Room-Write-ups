@@ -27,12 +27,12 @@ The model has seven layers, numbered from the bottom (Layer 1) to the top (Layer
 **Layer:** 5; **Name:** Session; **Main Function:** Establishing, maintaining, synchronising sessions; **Example Protocols/Standards:** NFS, RPC.
 **Layer:** 4; **Name:** Transport; **Main Function:** End-to-end communication, data segmentation; **Example Protocols/Standards:** TCP, UDP.
 **Layer:** 3; **Name:** Network; **Main Function:** Logical addressing and routing between networks; **Example Protocols/Standards:** IP, ICMP, IPSec.
-**Layer:** 2; **Name:** Data Link; **Main Function:** Reliable data transfer between adjacent nodes; **Example Protocols/Standards:** Ethernet (802.3), WiFi (802.11).
+**Layer:** 2; **Name:** Data Link; **Main Function:** Framing, local-link addressing, and access to the transmission medium; **Example Protocols/Standards:** Ethernet (802.3), Wi-Fi (802.11).
 **Layer:** 1; **Name:** Physical; **Main Function:** Physical transmission medium; **Example Protocols/Standards:** Electrical, optical, wireless signals.
 
 Going through each layer in more depth:
 
-**Layer 1 (Physical)** – the actual physical connection: cables, radio signals, and the definition of how 0s and 1s are represented electrically, optically, or wirelessly.; **Layer 2 (Data Link)** – defines how devices on the *same* network segment (e.g. a group of computers on one switch) agree to communicate. Ethernet and WiFi both operate here, and this is where MAC addresses live, six-byte hardware addresses, usually written in hex, where the leftmost three bytes identify the manufacturer. Every frame includes both a source and destination MAC address.; **Layer 3 (Network)** – handles communication *between different* networks, using logical addressing (IP addresses) and routing to find a path between them. Examples include IP, ICMP, and VPN protocols like IPSec.; **Layer 4 (Transport)** – provides end-to-end communication between applications running on different hosts, including things like flow control and error correction. TCP and UDP are the two examples here.; **Layer 5 (Session)** – establishes, maintains, and synchronises communication sessions between applications, including negotiating session parameters and handling recovery if transmission fails. Examples: NFS, RPC.; **Layer 6 (Presentation)** – makes sure data is delivered in a form the application layer can actually understand, handling encoding (like ASCII/Unicode), compression, and encryption. MIME (used to encode binary email attachments using 7-bit ASCII) is a good real-world example here.; **Layer 7 (Application)** – provides network services directly to end-user applications, e.g. a web browser using HTTP to request a page. Examples: HTTP, FTP, DNS, and others.
+**Layer 1 (Physical)** – the actual physical connection: cables, radio signals, and the definition of how 0s and 1s are represented electrically, optically, or wirelessly.; **Layer 2 (Data Link)** defines framing, local-link addressing, and how devices communicate over a particular link. Ethernet and Wi-Fi provide data-link functions, and MAC addresses are commonly used for local delivery. A conventional 48-bit MAC address is written as six hexadecimal octets. The first three octets often identify an assigned organisationally unique identifier (OUI), but locally administered and randomized addresses mean that this does not always identify a hardware manufacturer. Ethernet data frames normally contain source and destination MAC addresses.; **Layer 3 (Network)** – handles communication *between different* networks, using logical addressing (IP addresses) and routing to find a path between them. Examples include IP, ICMP, and VPN protocols like IPSec.; **Layer 4 (Transport)** – provides end-to-end communication between applications running on different hosts, including things like flow control and error correction. TCP and UDP are the two examples here.; **Layer 5 (Session)** – establishes, maintains, and synchronises communication sessions between applications, including negotiating session parameters and handling recovery if transmission fails. Examples: NFS, RPC.; **Layer 6 (Presentation)** is a conceptual layer for representing data in a form that an application can interpret, including character encoding, compression, and encryption. MIME is an example of related data-formatting and content-transfer mechanisms used in email, including encodings such as Base64 for representing binary content in text-oriented message formats. The OSI layer mapping is conceptual, and real protocols do not always fit neatly into one layer.; **Layer 7 (Application)** – provides network services directly to end-user applications, e.g. a web browser using HTTP to request a page. Examples: HTTP, FTP, DNS, and others.
 
 A useful mnemonic for remembering the order bottom-to-top is "Please Do Not Throw Spinach Pizza Away" (Physical, Data Link, Network, Transport, Session, Presentation, Application).
 
@@ -72,7 +72,7 @@ Where OSI has seven layers, TCP/IP condenses these into four (going top to botto
 **Layer #:** 2; **OSI Model:** Data Link; **TCP/IP Model:** Link; **Protocols:** Ethernet 802.3, WiFi 802.11.
 **Layer #:** 1; **OSI Model:** Physical; **TCP/IP Model:** (implicit).
 
-Some modern networking textbooks (e.g. Kurose and Ross's *Computer Networking: A Top-Down Approach*) present a five-layer version instead, explicitly including the Physical layer: Application, Transport, Network, Link, Physical.
+Some modern networking textbooks, including Kurose and Ross's *Computer Networking: A Top-Down Approach*, present a five-layer teaching model that separates the Physical layer from the Link layer: Application, Transport, Network, Link, and Physical. These are different ways of organising the same broad networking functions.
 
 The rest of the room focuses specifically on the IP protocol (Internet layer) and TCP/UDP (Transport layer).
 
@@ -92,7 +92,7 @@ The rest of the room focuses specifically on the IP protocol (Internet layer) an
 
 Every host on a network needs a unique identifier so other hosts can reach it unambiguously, this is the role of an **IP address**, similar in concept to a home postal address. IPv4 is still the most common version (IPv6 being the other), and when "IP address" is mentioned without a version, IPv4 is generally assumed.
 
-An IPv4 address is made up of four **octets** (32 bits total), each representing a decimal number from 0–255 (an octet being 8 bits). Within any given subnet, the all-zeros address (e.g. `192.168.1.0`) is reserved as the **network address**, and the all-255s address (e.g. `192.168.1.255`) is reserved as the **broadcast address** (used to send to every host on that network at once). Because of this, and the 32-bit limit, there are approximately 2³² (~4 billion) unique IPv4 addresses possible, minus reserved addresses.
+An IPv4 address is made up of four **octets** (32 bits total), each representing a decimal number from 0–255 (an octet being 8 bits). In a typical IPv4 subnet with a prefix length from /0 through /30, the address with all host bits set to zero is the **network address**, and the address with all host bits set to one is the directed **broadcast address**. For example, in `192.168.1.0/24`, these are `192.168.1.0` and `192.168.1.255`. They are not necessarily addresses ending in `.0` and `.255` for every subnet. `/31` prefixes are commonly used for point-to-point links and do not use the traditional network/broadcast host reservation, while `/32` identifies one address. Because of this, and the 32-bit limit, there are approximately 2³² (~4 billion) unique IPv4 addresses possible, minus reserved addresses.
 
 **Checking network configuration from the command line:**
 
@@ -100,7 +100,7 @@ Windows: `ipconfig`; Linux/Unix: `ifconfig`, or the more modern `ip address show
 
 Both show the assigned IP address, subnet mask, and broadcast address for each interface.
 
-A subnet mask like `255.255.255.0` can also be written in CIDR notation as `/24`, meaning the leftmost 24 bits of the IP address stay fixed across the whole subnet (i.e. the first three octets are shared), leaving the last octet (256 values, minus network/broadcast) as the usable host range, for example, `192.168.66.1` through `192.168.66.254`.
+A subnet mask like `255.255.255.0` can also be written in CIDR notation as `/24`, meaning the first 24 bits identify the network and the remaining eight bits identify host addresses within that subnet. In the conventional `192.168.66.0/24` example, the network address is `192.168.66.0`, the directed broadcast address is `192.168.66.255`, and the usual usable host range is `192.168.66.1` through `192.168.66.254`.
 
 **Private vs Public addresses:** Most IP addresses fall into one of two categories. Per RFC 1918, three specific ranges are reserved as **private** addresses, meant to never be directly reachable from the public internet:
 
@@ -128,13 +128,13 @@ Once a packet reaches the correct host (via its IP address), we need a way to re
 
 **UDP (User Datagram Protocol)** is a simple, connectionless protocol, it doesn't establish a connection first, and doesn't even confirm that a packet was actually delivered. It's comparable to standard postal mail with no delivery confirmation: cheaper/faster, but with no guarantee of receipt.
 
-**TCP (Transmission Control Protocol)** is connection-oriented and reliable, it uses mechanisms to guarantee data actually gets delivered correctly. Every octet of data sent gets a sequence number, letting the receiver detect lost or duplicated packets, and the receiver sends back an acknowledgement number confirming the last octet it received.
+**TCP (Transmission Control Protocol)** is connection-oriented and reliable, it uses mechanisms to guarantee data actually gets delivered correctly. Each byte of TCP data occupies a position in the sequence-number space. This lets the receiver track byte order and identify missing data. The acknowledgment number normally indicates the next byte expected, thereby cumulatively acknowledging the preceding bytes received in order.
 
 A TCP connection is established with a **three-way handshake**, using the SYN and ACK flags:
 
 **SYN** – the client sends a SYN packet containing a randomly chosen initial sequence number; **SYN-ACK** – the server responds with its own randomly chosen sequence number, combined with an acknowledgement of the client's SYN; **ACK** – the client acknowledges the server's SYN-ACK, completing the handshake.
 
-Only after this handshake completes can actual data be exchanged over that TCP connection.
+In the basic TCP connection model taught in this room, application data is exchanged after the handshake completes. TCP extensions such as TCP Fast Open can allow data to be carried with connection-establishment packets, so the three-way-handshake sequence is the standard introductory model rather than an absolute rule for every TCP exchange.
 
 ### Questions
 
