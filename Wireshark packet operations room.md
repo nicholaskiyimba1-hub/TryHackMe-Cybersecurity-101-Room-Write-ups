@@ -143,7 +143,7 @@ tcp.port == 80
 **English:** or; **C-like:** \; **Description:** \.
 **English:** not; **C-like:** !; **Description:** Logical NOT.
 
-Note: using `!=` directly is deprecated and can give inconsistent results, wrapping the condition in `!(...)` instead is the recommended, more reliable style.
+The `!=` operator is valid in Wireshark display filters. However, fields can occur more than once in a packet, and `field != value` may match if at least one occurrence differs. When the intention is to exclude every packet containing a particular value, a negated equality expression such as `!(ip.addr == 10.10.10.111)` is often clearer. Choose the expression according to the intended logic rather than treating `!=` as deprecated.
 
 **The filter toolbar** helps build valid filters: filters are written in lowercase, support autocomplete broken down by "." per protocol field, and are colour-coded, green (valid), red (invalid), yellow (technically works but unreliable, should be rewritten).
 
@@ -241,7 +241,7 @@ http.server contains "Apache"
 http.host matches "\.(php|html)"
 ```
 
-**Explanation:** Filters for HTTP packets whose `host` field matches either `.php` or `.html`. Applying this returned 20 matching packets, including requests like `/download.html`, `/categories.php`, and `/showimage.php?file=./pictures/1.jpg&size=160`.
+**Explanation:** Filters HTTP requests whose request URI matches either `.php` or `.html`. The request URI contains the path and may also contain a query string, so this is the appropriate field for matching resource paths such as `/download.html`, `/categories.php`, and `/showimage.php?file=./pictures/1.jpg&size=160`.
 
 ![The `http.host matches "\.(php|html)"` filter applied, returning 20 matching HTTP GET requests including /download.html, /categories.php, and several /showimage.php requests.](images/wireshark-matches-operator.png)
 
